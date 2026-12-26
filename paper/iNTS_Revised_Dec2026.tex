@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,authblk,setspace,booktabs,array,caption,pgfplots}
+\usepackage[numbers,sort]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usetikzlibrary{arrows.meta}
+\pgfplotsset{compat=1.16,every axis/.append style={width=7.2cm,height=5.6cm,tick label style={font=\footnotesize},label style={font=\footnotesize},title style={font=\footnotesize},legend style={font=\scriptsize,draw=none,fill=none},every axis plot/.append style={line width=1pt}}}
+\definecolor{ca}{HTML}{1B5E9E}\definecolor{cb}{HTML}{C8501E}\definecolor{cc}{HTML}{2E7D4F}\definecolor{cd}{HTML}{7A4FA3}
+\onehalfspacing
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Rz}{\mathcal{R}_0}
+\newcommand{\Rn}{\mathcal{R}_{00}}
+
+\title{Treatment, Carriage and Control in a Mathematical Model of Invasive Non-Typhoidal \emph{Salmonella} (iNTS) Disease}
+\author[1]{Clifford Kwofie}
+\author[2]{Theophilus Kwofie \thanks{Corresponding author: tkwofie@asu.edu}}
+
+\author[3]{Agnes Adom-Konadu}
+\affil[1]{African Institute for Mathematical Sciences (AIMS), Ghana}
+\affil[2]{School of Mathematical and Statistical Sciences, Arizona State University}
+\affil[3]{Department of Mathematics, University of Cape Coast, Ghana}
+\date{}
+
+\usepackage{xurl}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Invasive non-typhoidal \emph{Salmonella} (iNTS) disease is a major cause of bloodstream infection in sub-Saharan Africa. Antibiotics save lives in invasive disease, but in uncomplicated infection they can prolong faecal excretion, so treatment may also feed the pool of asymptomatic carriers. We formulate a ten-compartment deterministic model with vaccination, mild and invasive infection, treatment of both stages, asymptomatic carriage after treated and untreated infection, and environmental contamination. We derive the basic reproduction number $\Rz$ and show that a unique endemic equilibrium exists exactly when $\Rz>1$, that infection then persists uniformly, and that the bifurcation at $\Rz=1$ is forward when treatment capacity is not limited. The disease-free equilibrium is globally asymptotically stable for $\Rz<1$ when there is no vaccination or when infection-acquired immunity lasts at least as long as vaccine protection; otherwise we give an explicit sufficient condition. Treating mild infection lowers $\Rz$ if and only if the onward transmission expected from the carriage it creates is smaller than that of an untreated mild case, a condition that does not depend on the treatment rate. With literature-based parameter values, the threshold is a carrier about $0.66$ times as infectious as a symptomatic case, and it is lower if people still transmit while on treatment. When the capacity to treat mild cases is limited, the same condition decides the direction of the bifurcation: if treatment lowers $\Rz$, a small enough capacity makes the bifurcation backward, so that infection can persist for $\Rz<1$. Numerically we also find sustained epidemic cycles with periods of four to nine years. In an illustrative setting with $\Rz=1.5$, effectively vaccinating 10\% of susceptible people per year combined with doubled environmental clearance averted 93\% of invasive cases over ten years. Over 1000 parameter sets the median was 61\% (95\% range 20--99\%), compared with 24\% and 30\% for each measure alone. The infectiousness of carriers, the environmental share of transmission and the capacity to treat are the quantities most needed from field studies.\par
+\medskip\noindent\textbf{Keywords:} invasive non-typhoidal \emph{Salmonella}; asymptomatic carriage; antibiotic treatment; vaccination; environmental transmission; basic reproduction number; Lyapunov function; backward bifurcation; Hopf bifurcation.\end{abstract}
+
+\section{Introduction}
+Invasive non-typhoidal \emph{Salmonella} (iNTS) disease is a bloodstream infection caused by certain \emph{Salmonella enterica} serovars that, unlike ordinary non-typhoidal \emph{Salmonella} (NTS) gastroenteritis, invade the bloodstream and cerebrospinal fluid to cause bacteremia, sepsis, or meningitis \cite{feasey}. Its burden is much more severe in young children, malnourished individuals, and people living with HIV. A systematic review of African studies reports an average case fatality rate of 19\% \cite{uche}, and the incidence in Africa has been estimated at 227 cases per 100\,000 people per year, the highest of any region \cite{ao}. The World Health Organization estimates that contaminated food causes roughly 600 million illnesses and 420\,000 deaths annually worldwide \cite{whofood}, and \emph{Salmonella} infections are a major contributor to this burden \cite{majowicz}. No vaccine against iNTS disease is licensed; candidates are in clinical trials \cite{cidrap}.
+
+Mathematical models of infectious disease transmission provide a systematic way to translate biological interactions into testable quantities, such as the basic reproduction number $\Rz$, equilibrium stability and intervention thresholds, that aid public health decisions \cite{diekmann,siettos}. Several compartmental frameworks have been applied to \emph{Salmonella} transmission. Alharbi et al.\ \cite{alharbi} modelled seasonal salmonellosis in humans and cattle with bacteria in the environment and in food, and estimated $\Rz\approx0.606$ from outbreak data in Saudi Arabia. Qu et al.\ \cite{qu} developed a staged-progression model of iNTS disease for sub-Saharan Africa, stratified by age, HIV status and antiretroviral therapy (ART), in which some treated people become asymptomatic and infectious, and concluded that improving ART coverage and reducing childhood malnutrition are the most effective mitigation strategies. Cassese et al.\ \cite{cassese} used an age- and comorbidity-structured model for 49 sub-Saharan African countries, in which carriers contaminate a water source, to project that vaccination could prevent 2.6--2.9 million infections in young children and 391\,000--447\,000 deaths by 2038. Bornstein et al.\ \cite{bornstein} studied the potential of vaccination in Mali.
+
+Each of these models makes an important contribution. They treat vaccination, carriage, treatment and the environment in different combinations. The model of Qu et al.\ has treatment and carriage but no vaccination or explicit environment, while that of Cassese et al.\ has vaccination, carriage and a water compartment but no treatment. Carriers are epidemiologically important, because people who clear symptomatic infection but continue to shed bacteria sustain a hidden transmission route that models based only on symptoms cannot capture \cite{galmor}. What has received less attention is how treatment and carriage interact. In a Cochrane review, antibiotics for symptomatic NTS infection gave otherwise healthy people no clinical benefit and nearly doubled the risk of still excreting the same serovar after one month (relative risk 1.96) \cite{onwuezobe}. In an early outbreak study, 27\% of treated and 11.5\% of untreated patients were still excreting \emph{Salmonella} after 31 days \cite{aserkoff}. In Nairobi, 13 of 42 children (31\%) treated for NTS illness went on to shed the bacteria without symptoms \cite{kering}, and isolates from patients and asymptomatic carriers there are closely related, in some cases identical \cite{kariuki}. Treatment can therefore shorten infectiousness and create carriers at the same time. Related work on treatment failure has shown that carriers produced by failed treatment can raise $\Rz$ \cite{voottipruex}.
+
+A further issue is capacity. In simpler epidemic models, treatment that saturates when there are many patients can produce backward bifurcation \cite{zhang} and oscillations \cite{satsir}, but the role of carriage in this effect has not been examined for iNTS disease.
+
+This study addresses that interaction. We extend the staged-progression structure of Qu et al.\ into a ten-compartment model with vaccination and waning immunity, a contaminated environment, and carriage arising from both treated and untreated infection. We ask four questions: (i) when does infection persist, and is $\Rz=1$ a true threshold; (ii) when does treating mild infection reduce transmission, and when does it increase it; (iii) what changes when the capacity to treat is limited; and (iv) what can vaccination, sanitation and treatment achieve alone and together, and how certain are the answers?
+\section{Model Formulation}
+\subsection{Description and assumptions}
+The human population is divided into susceptible ($S$), vaccinated ($V$), exposed ($E$), mildly infected ($I_1$), invasively infected ($I_2$), treated for mild infection ($T_1$), treated for invasive disease ($T_2$), carrier ($C$) and recovered ($R$) classes, with total $N$. The variable $F$ is the bacterial load in the environment. Here $I_1$ represents symptomatic enteric infection and $I_2$ invasive disease. The assumptions are as follows.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item People are recruited at rate $\Lambda$ and die naturally at rate $\mu$. Only invasive disease causes extra deaths, at rate $\delta_2$ if untreated and $\delta_3$ under treatment.
+\item Mixing is homogeneous, and the force of infection is
+\begin{equation}\lambda=\beta_1I_1+\beta_2I_2+\beta_cC+\beta_fF.\label{eq:foi}\end{equation}
+We write $\beta_i=b_i/N_0$ with $N_0=\Lambda/\mu$, so that $b_i$ is a daily transmission rate per infectious person in a population of size $N_0$.
+\item Mild infection resolves without treatment at rate $r$, progresses to invasive disease at rate $z$, and is treated at rate $\tau_1$. Invasive disease is treated at rate $\tau_2$.
+\item A fraction $p_0$ of untreated mild infections, $p_1$ of treated mild infections and $p_2$ of survivors of treated invasive disease become carriers. Carriage ends at rate $\sigma$. People under treatment are assumed not to transmit.
+\item Vaccinated people are fully protected until protection wanes at rate $\varepsilon$. For a vaccine that works in a fraction of recipients, $\nu$ is the rate of \emph{effective} vaccination, that is, uptake multiplied by efficacy. It is a rate and not a coverage.
+\item Infection-acquired immunity wanes at rate $\omega$. Infectious people and carriers shed at rates $\alpha_1,\alpha_2,\alpha_3$, and bacteria are cleared at rate $\delta_F$, which sanitation increases.
+\end{itemize}
+All parameters are positive except that $\nu\ge0$, and $0<p_0,p_1,p_2<1$. The structure is shown in Figure~\ref{fig:flow}.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[>=Stealth,font=\small,x=1cm,y=1cm,
+ b/.style={draw,rounded corners=2pt,minimum width=9mm,minimum height=7mm,fill=ca!8},
+ i/.style={b,fill=cb!18},t/.style={b,fill=cc!15},l/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node[b](S)at(0,0){$S$};\node[b](V)at(0,-2.2){$V$};\node[b](E)at(2.4,0){$E$};
+\node[i](A)at(4.8,0){$I_1$};\node[i](B)at(4.8,-2.2){$I_2$};\node[t](T)at(7.4,0){$T_1$};\node[t](U)at(7.4,-2.2){$T_2$};
+\node[i](C)at(10,-1.1){$C$};\node[b](R)at(12.6,-1.1){$R$};\node[b,fill=black!8](F)at(4.8,-4.2){$F$};
+\draw[->](-1.3,0)--node[l,above]{$\Lambda$}(S);
+\draw[->](S)--node[l]{$\lambda$}(E);\draw[->](S.250)--node[l,left]{$\nu$}(V.110);\draw[->](V.70)--node[l,right]{$\varepsilon$}(S.290);
+\draw[->](E)--node[l]{$\kappa$}(A);\draw[->](A)--node[l]{$z$}(B);\draw[->](A)--node[l]{$\tau_1$}(T);\draw[->](B)--node[l]{$\tau_2$}(U);
+\draw[->](T)--node[l]{$p_1\gamma_1$}(C);\draw[->](U)--node[l]{$p_2\gamma_2$}(C);\draw[->](C)--node[l]{$\sigma$}(R);
+\draw[->](T.north east)to[out=20,in=125]node[l]{$(1-p_1)\gamma_1$}(R.north west);
+\draw[->](U.south east)to[out=-20,in=-125]node[l]{$(1-p_2)\gamma_2$}(R.south west);
+\draw[->](A.south east)to[out=-35,in=175]node[l,pos=.42]{$p_0r$}(C.west);
+\draw[->](A.north)to[out=50,in=105]node[l]{$(1-p_0)r$}(R.north);
+\draw[->](R.70)to[out=100,in=70,looseness=.75]node[l]{$\omega$}(S.north);
+\draw[->,red!70!black](B.east|-B.south east)--node[l,right]{$\delta_2$}+(.5,-.6);\draw[->,red!70!black](U.south)--node[l,right]{$\delta_3$}+(0,-.7);
+\draw[->,dashed](A.south west)to[out=-120,in=140]node[l,pos=.35]{$\alpha_1$}(F.north west);\draw[->,dashed](B)--node[l]{$\alpha_2$}(F);\draw[->,dashed](C.south)to[out=-100,in=0]node[l]{$\alpha_3$}(F.east);
+\draw[->,dashed,cb](F.west)to[out=180,in=-45]node[l]{$\beta_f$}(1.2,-.15);
+\draw[->](F.south)--node[l,right]{$\delta_F$}+(0,-.6);
+\end{tikzpicture}
+\caption{Structure of the model. Solid arrows are movements of people (and clearance of bacteria), dashed arrows are shedding and environmental exposure. Natural death at rate $\mu$ from every human class is not drawn. Red arrows are deaths from invasive disease. The classes $I_1$, $I_2$ and $C$ (orange) transmit directly.}\label{fig:flow}
+\end{figure}
+
+\subsection{Governing equations}
+With $q_0=\kappa+\mu$, $q_1=r+z+\tau_1+\mu$, $q_2=\tau_2+\delta_2+\mu$, $q_3=\gamma_1+\mu$, $q_4=\gamma_2+\delta_3+\mu$, $q_5=\sigma+\mu$ and $q_6=\omega+\mu$, the model is
+\begin{equation}\label{eq:model}
+\begin{aligned}
+S'&=\Lambda+\omega R+\varepsilon V-\lambda S-(\nu+\mu)S, & V'&=\nu S-(\varepsilon+\mu)V,\\
+E'&=\lambda S-q_0E, & I_1'&=\kappa E-q_1I_1,\\
+I_2'&=zI_1-q_2I_2, & T_1'&=\tau_1I_1-q_3T_1,\\
+T_2'&=\tau_2I_2-q_4T_2, & F'&=\alpha_1I_1+\alpha_2I_2+\alpha_3C-\delta_FF,\\
+C'&=\rlap{$p_0rI_1+p_1\gamma_1T_1+p_2\gamma_2T_2-q_5C,$}\\
+R'&=\rlap{$(1-p_0)rI_1+(1-p_1)\gamma_1T_1+(1-p_2)\gamma_2T_2+\sigma C-q_6R.$}
+\end{aligned}
+\end{equation}
+
+\subsection{Positivity and boundedness}
+\begin{proposition}\label{prop:pos}
+For non-negative initial data, system \eqref{eq:model} has a unique solution, defined and non-negative for all $t\ge0$. Moreover, with $\bar\alpha=\alpha_1+\alpha_2+\alpha_3$, the set
+\[\Omega=\Bigl\{x\in\mathbb{R}^{10}_+:\ N\le\Lambda/\mu,\quad F\le\bar\alpha\Lambda/(\mu\delta_F)\Bigr\}\]
+is positively invariant, and every solution satisfies $\limsup N\le\Lambda/\mu$ and $\limsup F\le\bar\alpha\Lambda/(\mu\delta_F)$.
+\end{proposition}
+\begin{proof}
+The right-hand side is a polynomial, so solutions exist locally and are unique. On each face $x_i=0$ of the non-negative orthant, $x_i'\ge0$, so the orthant is positively invariant. Adding the human equations gives $N'=\Lambda-\mu N-\delta_2I_2-\delta_3T_2\le\Lambda-\mu N$, hence $N(t)\le\Lambda/\mu+(N(0)-\Lambda/\mu)e^{-\mu t}$. Since $I_1+I_2+C\le N$, $F'\le\bar\alpha N-\delta_FF$, and the claims for $F$ follow in the same way. Boundedness gives global existence.
+\end{proof}
+
+\section{Analytical Results}
+\subsection{Disease-free equilibrium and basic reproduction number}
+Without infection the system has the unique equilibrium $\mathcal{E}_0$ with
+\[S^*=\frac{\Lambda(\varepsilon+\mu)}{\mu(\nu+\varepsilon+\mu)},\qquad V^*=\frac{\Lambda\nu}{\mu(\nu+\varepsilon+\mu)}\]
+and all other components zero. Let $Z=(E,I_1,I_2,T_1,T_2,C,F)^T$, let $e_1$ be the first unit vector, and set $\mathbf b=(0,\beta_1,\beta_2,0,0,\beta_c,\beta_f)^T$, so that $\lambda=\mathbf b^TZ$. The infected subsystem is
+\begin{equation}\label{eq:Z}Z'=e_1\,S\,\mathbf b^TZ-WZ,\end{equation}
+where $W$ is the lower-triangular matrix of transitions with diagonal $(q_0,q_1,q_2,q_3,q_4,q_5,\delta_F)$. By the next-generation method \cite{vdd}, $\Rz$ is the spectral radius of $S^*e_1\mathbf b^TW^{-1}$. This matrix has rank one, so $\Rz=S^*\mathbf b^TW^{-1}e_1$.
+
+The result is easiest to read through the infectious output of each class, including its later stages. Put $B_1=\beta_1+\beta_f\alpha_1/\delta_F$, $B_2=\beta_2+\beta_f\alpha_2/\delta_F$ and $B_c=\beta_c+\beta_f\alpha_3/\delta_F$, which add direct transmission and transmission through the environment. Let $\pi_1=p_1\gamma_1/q_3$ and $\pi_2=p_2\gamma_2/q_4$ be the probabilities that a person entering treatment becomes a carrier. Then
+\begin{equation}\label{eq:Y}
+Y_c=\frac{B_c}{q_5},\qquad Y_2=\frac{B_2+\tau_2\pi_2Y_c}{q_2},\qquad Y_1=\frac{B_1+zY_2+(p_0r+\tau_1\pi_1)Y_c}{q_1}
+\end{equation}
+are the expected outputs, per susceptible person, of someone entering $C$, $I_2$ and $I_1$, and
+\begin{equation}\label{eq:R0}\boxed{\ \Rz=\frac{\kappa}{\kappa+\mu}\,S^*\,Y_1.\ }\end{equation}
+
+\begin{theorem}\label{thm:las}
+$\mathcal{E}_0$ is locally asymptotically stable if $\Rz<1$ and unstable if $\Rz>1$.
+\end{theorem}
+\begin{proof}
+At $\mathcal{E}_0$ the Jacobian is block triangular. The $(S,V)$ block has eigenvalues $-\mu$ and $-(\nu+\varepsilon+\mu)$, the $R$ equation gives $-q_6$, and the infected block is $S^*e_1\mathbf b^T-W$. Here $S^*e_1\mathbf b^T\ge0$ and $W$ is a non-singular M-matrix, so by Theorem~2 of \cite{vdd} all eigenvalues of this block have negative real part if $\Rz<1$, and one has positive real part if $\Rz>1$.
+\end{proof}
+
+\subsection{Global dynamics}
+Define $n^T=\mathbf b^TW^{-1}$ and $L=n^TZ$. Every infected class leads to an infectious one, so all entries of $n$ are positive, and $n_1=\Rz/S^*$. From \eqref{eq:Z} we obtain the exact identity
+\begin{equation}\label{eq:L}L'=n_1S\lambda-\mathbf b^TZ=\Bigl(\Rz\frac{S}{S^*}-1\Bigr)\lambda .\end{equation}
+The difficulty for global stability is that $S$ can exceed $S^*$: when vaccine protection lasts longer than infection-acquired immunity, a population with many recovered people temporarily returns to $S$ faster than the vaccinated class would allow. The next result controls this effect.
+
+\begin{theorem}\label{thm:gas}
+Let $m=\max(\varepsilon,\omega)$ and
+\[\bar S=\frac{\Lambda(m+\mu)}{\mu(m+\nu+\mu)}\ \ge S^*.\]
+Every solution satisfies $\limsup_{t\to\infty}S(t)\le\bar S$. If $\Rz\,\bar S/S^*<1$, then $\mathcal{E}_0$ is globally asymptotically stable in $\mathbb{R}^{10}_+$. In particular, $\Rz<1$ suffices if $\nu=0$ or if $\omega\le\varepsilon$.
+\end{theorem}
+\begin{proof}
+Since $V+R\le N-S$, $S'\le\Lambda+m(N-S)-(\nu+\mu)S$. For any $\eta>0$, $N\le\Lambda/\mu+\eta$ for large $t$, so
+\[\limsup S\le\frac{\Lambda+m(\Lambda/\mu+\eta)}{m+\nu+\mu},\]
+and $\eta\to0$ gives $\bar S$. Now let $\Rz\bar S/S^*<1$. There are $c>0$ and $t_0$ such that $\Rz S/S^*\le1-c$ for $t\ge t_0$, and \eqref{eq:L} gives $L'\le-c\lambda$. As $L\ge0$, $\int^\infty\lambda\,dt<\infty$. Solutions are bounded, so $\lambda$ is uniformly continuous and $\lambda\to0$. Then $E\to0$, and following the triangular system \eqref{eq:Z} class by class, $Z\to0$ and $R\to0$. The $(S,V)$ equations are then asymptotic to a linear system whose equilibrium $(S^*,V^*)$ is globally stable. Hence $\mathcal{E}_0$ attracts all solutions. Since $\Rz\le\Rz\bar S/S^*<1$, it is also locally stable by Theorem~\ref{thm:las}. Finally, $\bar S=S^*$ if $\nu=0$ or $m=\varepsilon$.
+\end{proof}
+
+\begin{remark}
+For $\nu>0$ and $\omega>\varepsilon$ there is a gap between $\Rz<1$ and the sufficient condition. We know of no counterexample, and Theorem~\ref{thm:ee} excludes other equilibria there, but we do not claim global stability in the gap.
+\end{remark}
+
+\begin{theorem}\label{thm:persist}
+If $\Rz>1$, there is $\eta>0$, independent of the initial data, such that \[\liminf_{t\to\infty}\lambda(t)\ge\eta\] for every solution with $Z(0)\ne0$.
+\end{theorem}
+\begin{proof}
+The infected classes form a strongly connected graph through $\lambda S$, and $S(t)>0$ for $t>0$, so $Z(0)\ne0$ implies $\lambda(t)>0$ for $t>0$. Suppose $\limsup\lambda\le\eta_1$ for such a solution. By \eqref{eq:model}, $\limsup Z$ and $\limsup R$ are at most $K\eta_1$ for a constant $K$, and comparison in the $(S,V)$ equations gives $\liminf S\ge S^*-K'\eta_1$. For $\eta_1$ small, $\Rz S/S^*-1\ge c>0$ eventually, so \eqref{eq:L} gives $L'\ge c\lambda>0$. As $L$ is bounded, $\lambda$ is integrable, and as before $\lambda\to0$ and $Z\to0$. Then $L\to0$, which is impossible because $L$ is positive and increasing. So $\limsup\lambda\ge\eta_1$ for all such solutions. The semiflow has a compact attractor by Proposition~\ref{prop:pos}, and uniform weak persistence implies uniform persistence \cite{thieme}.
+\end{proof}
+
+\subsection{Endemic equilibrium and bifurcation}
+\begin{theorem}\label{thm:ee}
+System \eqref{eq:model} has exactly one endemic equilibrium if $\Rz>1$ and none if $\Rz\le1$. It satisfies
+\begin{equation}\label{eq:ee}S_e=\frac{S^*}{\Rz},\qquad V_e=\frac{\nu S_e}{\varepsilon+\mu},\qquad E_e=\frac{\Lambda\,(1-1/\Rz)}{q_0-\omega\rho},\end{equation}
+where $R_e=\rho E_e$ and the remaining components are fixed positive multiples of $E_e$.
+\end{theorem}
+\begin{proof}
+At an equilibrium with $\lambda>0$, setting $L'=0$ in \eqref{eq:L} gives $S_e=S^*/\Rz$. The linear equations for $I_1,I_2,T_1,T_2,C,F,R$ give each variable as a positive multiple of $E$; write $R=\rho E$. Inserting $\lambda S=q_0E$ and $V=\nu S/(\varepsilon+\mu)$ in the first equation yields $\Lambda-\mu\frac{\nu+\varepsilon+\mu}{\varepsilon+\mu}S_e=(q_0-\omega\rho)E$, whose left side is $\Lambda(1-1/\Rz)$. Adding the equations for $E,I_1,I_2,T_1,T_2,C,R$ at equilibrium gives
+\[(q_0-\omega\rho)E=\mu(E+I_1+I_2+T_1+T_2+C+R)+\delta_2I_2+\delta_3T_2>0 .\]
+Hence $E_e>0$ if and only if $\Rz>1$, and $E_e$ is then unique.
+\end{proof}
+
+\begin{theorem}\label{thm:bif}
+The bifurcation at $\Rz=1$ is forward: the endemic equilibrium is locally asymptotically stable for $\Rz>1$ close to $1$.
+\end{theorem}
+\begin{proof}
+Multiply $\mathbf b$ by a factor $\theta$ and use $\theta$ as bifurcation parameter, with $\Rz=1$ at $\theta=\theta^*$. The matrix $S^*e_1\mathbf b^T-W$ is irreducible with non-negative off-diagonal entries and spectral bound $0$, so zero is a simple eigenvalue and the remaining eigenvalues have negative real part. The left null vector is $n$ on the infected classes and $0$ on $S$, $V$ and $R$. The right null vector $w$ is positive on the infected classes and $R$. From the $S$ and $V$ equations,
+\[w_S=-\frac{(\varepsilon+\mu)(q_0w_E-\omega w_R)}{\mu(\nu+\varepsilon+\mu)}<0,\]
+since $w_R=\rho w_E$ and $q_0>\omega\rho$ by the proof of Theorem~\ref{thm:ee}. The only nonlinear term with non-zero left weight is $\lambda S$ in the $E$ equation. With $w_\lambda=\theta^*\mathbf b^Tw_Z>0$, where $w_Z$ is the infected part of $w$, the coefficients in Theorem~4.1 of \cite{ccsong} are $a=2n_1w_Sw_\lambda<0$ and $b=n_1S^*w_\lambda/\theta^*>0$, up to the positive normalisation of $n^Tw_Z$. The conclusion follows from that theorem.
+\end{proof}
+Together, Theorems~\ref{thm:ee} and \ref{thm:bif} exclude backward bifurcation when treatment capacity is unlimited. We do not prove global stability of the endemic equilibrium. In 5000 random parameter sets with $\Rz>1$, spanning a factor of ten in each direction for the rates, all eigenvalues of the Jacobian at the endemic equilibrium had negative real part.
+
+\subsection{Control thresholds}
+Let $\Rn$ denote $\Rz$ at $\nu=0$. From \eqref{eq:R0}, $\Rz=\Rn(\varepsilon+\mu)/(\nu+\varepsilon+\mu)$, and the critical effective vaccination rate is
+\begin{equation}\label{eq:nuc}\nu_c=(\varepsilon+\mu)(\Rn-1),\end{equation}
+which corresponds to a protected fraction $V^*/(S^*+V^*)=1-1/\Rn$. If $\phi$ is the share of $\Rz$ that passes through the environment, multiplying clearance $\delta_F$ by a factor $M$ changes $\Rz$ to $\Rz(1-\phi+\phi/M)$. Sanitation alone can therefore reach $\Rz<1$ only if $(1-\phi)\Rz<1$.
+
+Treatment behaves differently because it also creates carriers.
+\begin{theorem}\label{thm:treat}
+Let $Y_1^0=\{B_1+zY_2+p_0rY_c\}/(r+z+\mu)$ be the output of a mild case that is never treated. As $\tau_1$ increases from $0$ to $\infty$, $\Rz$ changes monotonically from $\frac{\kappa S^*}{q_0}Y_1^0$ to $\frac{\kappa S^*}{q_0}\pi_1Y_c$. Treating mild infection lowers $\Rz$ if and only if
+\begin{equation}\label{eq:cond}\pi_1Y_c<Y_1^0,\end{equation}
+a condition that does not depend on $\tau_1$. Likewise, treating invasive disease lowers $\Rz$ if and only if $\pi_2Y_c<B_2/(\delta_2+\mu)$.
+\end{theorem}
+\begin{proof}
+With $a=r+z+\mu$, \eqref{eq:Y} reads $Y_1=(aY_1^0+\tau_1\pi_1Y_c)/(a+\tau_1)$, a weighted mean of $Y_1^0$ and $\pi_1Y_c$ in which the weight of the second term increases with $\tau_1$. The second claim follows in the same way from $Y_2$, because $\Rz$ is increasing in $Y_2$.
+\end{proof}
+\begin{corollary}\label{cor:eta}
+Suppose that shedding is proportional to infectiousness: $\beta_2=\eta_2\beta_1$, $\alpha_2=\eta_2\alpha_1$, $\beta_c=\eta_c\beta_1$, $\alpha_3=\eta_c\alpha_1$. Let $D=\pi_1(r+z+\mu)-p_0r-z\tau_2\pi_2/q_2$. If $D\le0$, treating mild infection always lowers $\Rz$. If $D>0$, it does so if and only if
+\begin{equation}\label{eq:eta}\eta_c<\eta_c^*=\frac{(\sigma+\mu)\,(1+z\eta_2/q_2)}{D}.\end{equation}
+This threshold does not depend on $\beta_1$, $\beta_f$, $\alpha_1$, $\delta_F$ or $\nu$.
+\end{corollary}
+\begin{proof}
+All $B_i$ share the factor $\beta_1+\beta_f\alpha_1/\delta_F$, which cancels in \eqref{eq:cond}. Solving the remaining linear inequality for $\eta_c$ gives \eqref{eq:eta}.
+\end{proof}
+When progression and natural death are rare, $\eta_c^*\approx\sigma/\{r(p_1-p_0)\}$. The threshold is the ratio of the duration of illness to the duration of carriage, divided by the extra probability of carriage caused by treatment.
+
+If people under treatment for mild infection are not free of transmission but $\eta_T$ times as infectious as an untreated mild case, the same calculation gives \eqref{eq:eta} with the factor $1+z\eta_2/q_2$ replaced by $1+z\eta_2/q_2-(r+z+\mu)\eta_T/q_3$, which lowers the threshold.
+
+\subsection{Limited treatment capacity}\label{sec:cap}
+So far every mild case is treated at the same rate, however many there are. Suppose instead that treatment starts at rate
+\begin{equation}\label{eq:cap}\frac{\tau_1I_1}{1+hI_1},\end{equation}
+which replaces $\tau_1I_1$ in the $I_1$ and $T_1$ equations. At most $\tau_1/h$ people can then start treatment per day, and we call this number the capacity. Since \eqref{eq:cap} equals $\tau_1I_1$ to first order, $\Rz$ and the local stability of $\mathcal{E}_0$ do not change. What happens at $\Rz=1$ does change.
+
+\begin{theorem}\label{thm:cap}
+Let $\Pi=\pi_1Y_c/Y_1$, and for $\Pi<1$ let
+\begin{equation}\label{eq:hc}h_c=\frac{q_1^2\,(q_0-\omega\rho)}{\kappa\Lambda\tau_1(1-\Pi)}.\end{equation}
+With treatment rate \eqref{eq:cap}, the bifurcation at $\Rz=1$ is backward if $\Pi<1$ and $h>h_c$. It is forward if $\Pi\ge1$, or if $\Pi<1$ and $h<h_c$. Moreover, $\Pi<1$ if and only if \eqref{eq:cond} holds, that is, if treating mild infection lowers $\Rz$.
+\end{theorem}
+\begin{proof}
+We use the notation of the proof of Theorem~\ref{thm:bif}. The linearisation is unchanged, so $n$, $w$ and $b>0$ are the same. The second derivative of \eqref{eq:cap} at $I_1=0$ is $-2h\tau_1$. It enters the $I_1$ equation with a minus sign and the $T_1$ equation with a plus sign, and the corresponding entries of $n$ are $Y_1$ and $\pi_1Y_c$, evaluated at $\theta^*$. Therefore
+\[a=2\bigl[n_1w_Sw_\lambda+h\tau_1w_{I_1}^2(Y_1-\pi_1Y_c)\bigr].\]
+Take $w_{I_1}=1$. Then $w_E=q_1/\kappa$, and the $E$ equation gives $w_\lambda=q_0q_1/(\kappa S^*)$. Also $n_1=1/S^*$, $w_S=-S^*(q_0-\omega\rho)q_1/(\kappa\Lambda)$, and $Y_1=q_0/(\kappa S^*)$ because $\Rz=1$. Substitution gives $a=2h\tau_1Y_1(1-\Pi)-2q_0q_1^2(q_0-\omega\rho)/(\kappa^2\Lambda S^*)$, which is positive exactly when $\Pi<1$ and $h>h_c$. The conclusion follows from \cite{ccsong}. Finally, $Y_1$ is a weighted mean of $Y_1^0$ and $\pi_1Y_c$, so $\pi_1Y_c<Y_1$ if and only if $\pi_1Y_c<Y_1^0$.
+\end{proof}
+The threshold $h_c$ does not depend on the vaccination rate. The mechanism is simple. When treatment lowers transmission, a larger epidemic overwhelms the services, more people go untreated, and each case infects more others. When treatment raises transmission, saturation has the opposite effect.
+
+The equilibria can be computed exactly. Write $\tau(x)=\tau_1/(1+hx)$, and let $q_1(x)$, $\rho(x)$ and $\Rz(x)$ be $q_1$, $\rho$ and $\Rz$ with $\tau_1$ replaced by $\tau(x)$. Applying Theorem~\ref{thm:ee} with $\tau(x)$ shows that an endemic equilibrium with $I_1=x>0$ exists if and only if
+\begin{equation}\label{eq:branch}\Rz=\frac{\Rz(0)}{\Rz(x)}\Bigl[1-\frac{x\,q_1(x)\,(q_0-\omega\rho(x))}{\kappa\Lambda}\Bigr]^{-1},\end{equation}
+with the bracket positive. The right side does not depend on the overall scale of transmission or on $\nu$. Its minimum over $x$, which we call $\mathcal{R}_c$, is therefore the value below which $\Rz$ must be brought to remove every endemic equilibrium. If the bifurcation is backward, $\mathcal{R}_c<1$, and the vaccination rate \eqref{eq:nuc} must be raised to $(\varepsilon+\mu)(\Rn/\mathcal{R}_c-1)$.
+
+\section{Numerical Results}\subsection{Parameter values}
+Table~\ref{tab:par} lists the baseline values, all in days. The carriage probabilities combine the 31\% shedding observed after treatment in Nairobi \cite{kering} with the relative risk of 1.96 from the Cochrane review \cite{onwuezobe}, which gives $p_0=0.31/1.96\approx0.16$. The values of $\delta_3$ and $\gamma_2$ are set so that, with the rates for untreated invasive disease, the overall case fatality is the 19\% reported in \cite{uche}. We assume that shedding is proportional to infectiousness and measure $F$ in units of the daily shedding of a mild case ($\alpha_1=1$).
+
+\begin{table}[t]\centering\footnotesize
+\caption{Baseline parameters and ranges. Rates are per day. \emph{Assumed} marks values without a direct source.}\label{tab:par}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.1cm}lll@{}}
+\toprule
+Symbol & Meaning & Baseline & Range & Source\\ \midrule
+$\mu$ & Natural death & $1/(63.8\times365)$ & -- & Kenya, 2024 \cite{fred}\\
+$\kappa$ & 1/latent period & 1 & -- & 6--72 h \cite{whofact}\\
+$r$ & 1/duration of untreated mild illness & 0.2 & 1/7--1/2 & 2--7 days \cite{whofact}\\
+$z$ & Progression to invasive disease & 0.0022 & 0.002--0.05 & Fitted to \cite{ao}\\
+$\tau_1$ & Treatment of mild infection & 0.087 & 5--50\% treated & 20--50\% at home \cite{qu}\\
+$\tau_2$ & Treatment of invasive disease & 0.225 & 0.1--1 & 90\% within 4 days \cite{qu}\\
+$\delta_2$ & Death, untreated invasive disease & 0.025 & -- & 10\% within 4 days \cite{qu}\\
+$\gamma_1$ & 1/duration of $T_1$ & 1/3 & -- & \cite{qu}\\
+$\gamma_2,\delta_3$ & Recovery, death in $T_2$ (7 days) & 0.129, 0.014 & -- & \cite{qu,uche}\\
+$p_0$ & Carriage after untreated infection & 0.16 & 0.05--0.30 & \cite{kering,onwuezobe}\\
+$p_1$ & Carriage after treated mild infection & 0.31 & $(1.29$--$2.98)\,p_0$ & \cite{kering,onwuezobe}\\
+$p_2$ & Carriage after treated invasive disease & 0.31 & 0.04--0.40 & \cite{kering,qu}\\
+$\sigma$ & Loss of carriage & $\ln2/35$ & 0.01--0.05 & Median 5 weeks \cite{buchwald}\\
+$\omega$ & Loss of natural immunity & 1/365 & 1/730--1/60 & 2 months--1 year \cite{qu}\\
+$\varepsilon$ & Loss of vaccine protection & $1/(5\times365)$ & 2--10 years & Assumed; cf.\ \cite{patel}\\
+$\delta_F$ & Clearance from environment & 0.1 & 0.034--0.41 & Well water \cite{li}\\
+$\eta_2$ & Infectiousness, invasive vs mild & 1 & 0.5--2 & Assumed\\
+$\eta_c$ & Infectiousness, carrier vs mild & 0.25 & 0.05--1 & Assumed\\
+$\phi$ & Environmental share of $\Rz$ & 1/3 & 0.05--0.8 & Assumed\\
+$\Rz$ & Reproduction number, $\nu=0$ & 1.5 & 1.05--3 & Assumed\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two quantities cannot be identified from incidence data alone. The first is $\Rz$. Qu et al.\ \cite{qu} report an overall value of 1.08, but for a different contact structure. We therefore treat $\Rz$ as a scenario, with 1.5 as baseline, and choose $b_1$ to match it. For each scenario $z$ is chosen so that the endemic equilibrium reproduces the African incidence of 227 invasive cases per 100\,000 per year \cite{ao}. The second is $\phi$, for which we assume $1/3$. At baseline this gives $b_1=0.164$ per day and implies that $0.8\%$ of infections become invasive. This fraction is $3.7\%$ if $\Rz=1.1$ and $0.4\%$ if $\Rz=3$: the same burden is compatible with a rare, highly invasive infection or a common, mostly mild one. Of the baseline $\Rz$, mild cases contribute 38\% directly, carriers 28\%, the environment 33\%, and invasive cases less than 1\%.
+
+\subsection{Bifurcation and long-term behaviour}Figure~\ref{fig:bif}(a) shows the bifurcation diagram, computed from \eqref{eq:ee} by varying $b_1$ with other parameters fixed. The endemic branch leaves the disease-free equilibrium continuously at $\Rz=1$ and is locally stable at every point computed.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[title={(a) Bifurcation diagram},xlabel={$\mathcal{R}_0$},ylabel={Invasive cases per 100\,000 per year},xmin=.5,xmax=3,ymin=-15,ymax=500]
+\addplot[ca,smooth]coordinates{(1,0)(1.05,32.4)(1.1,61.9)(1.2,113.5)(1.35,176.6)(1.5,227)(1.75,291.9)(2,340.5)(2.5,408.6)(3,454)};
+\addplot[ca]coordinates{(.5,0)(1,0)};\addplot[ca,dashed]coordinates{(1,0)(3,0)};
+\node[font=\scriptsize]at(axis cs:2.1,420){endemic};\node[font=\scriptsize]at(axis cs:2.2,30){disease-free, unstable};
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={(b) Vaccination and sanitation},xlabel={Factor $M$ applied to clearance $\delta_F$},ylabel={Critical $\nu$ (per year)},xmin=1,xmax=6,ymin=0,ymax=.6,legend pos=north east,legend columns=4]
+\addplot[cd]coordinates{(1,.431)(1.5,.359)(2,.324)(2.5,.302)(3,.288)(4,.27)(5,.259)(6,.252)};
+\addplot[cb]coordinates{(1,.216)(1.5,.168)(2,.144)(2.5,.129)(3,.12)(4,.108)(5,.101)(6,.096)};
+\addplot[ca]coordinates{(1,.108)(1.5,.072)(2,.054)(2.5,.043)(3,.036)(4,.027)(5,.022)(6,.018)};
+\addplot[cc]coordinates{(1,.0216)(1.1,.015)(1.2,.0084)(1.3,.0031)(1.375,0)};
+\legend{$\mathcal{R}_{00}=3$,$2$,$1.5$,$1.1$}
+\end{axis}\end{tikzpicture}
+\caption{(a) Endemic (rising curve) and disease-free equilibria; the dashed part is unstable. (b) Combinations of effective vaccination and environmental clearance that give $\Rz=1$, for four values of $\Rn$ and $\phi=1/3$. Above each curve $\Rz<1$, and the disease-free equilibrium is locally stable.}\label{fig:bif}
+\end{figure}
+
+Figure~\ref{fig:traj}(a) uses vaccination as the bifurcation parameter. Invasive disease falls almost linearly with $\nu$ and disappears at $\nu_c$, which is 10.8\% per year at current clearance, 5.4\% if clearance is doubled and 2.7\% if it is multiplied by four. Figure~\ref{fig:traj}(b) shows solutions from three very different initial states. For $\Rz=0.9$ all of them tend to the disease-free equilibrium. For $\Rz=1.5$ they tend to the same endemic equilibrium through damped oscillations with a period of about 2.8 years and a damping time of 1.2 years, so an introduction into a susceptible population is followed by a large first epidemic and smaller later waves.
+
+We also tested the gap left by Theorem~\ref{thm:gas}. We drew 1000 random parameter sets with $\Rz<1<\Rz\bar S/S^*$ and random initial states. Infection died out in all of them, which supports, but does not prove, global stability for all $\Rz<1$ when treatment capacity is unlimited.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[title={(a) Vaccination as bifurcation parameter},xlabel={Effective vaccination $\nu$ (\% per year)},ylabel={Invasive cases per 100\,000 per year},xmin=0,xmax=12,ymin=0,ymax=250,legend pos=north east]
+\addplot[ca]coordinates{(0,227)(2,184.9)(4,142.8)(6,100.7)(8,58.6)(10,16.5)(10.78,0)(12,0)};
+\addplot[cc]coordinates{(0,136.2)(2,85.7)(4,35.2)(5.39,0)(12,0)};
+\addplot[cb]coordinates{(0,75.7)(1,47.6)(2,19.5)(2.7,0)(12,0)};
+\legend{$\delta_F$,$\delta_F\times2$,$\delta_F\times4$}
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={(b) Different initial states},xlabel={Years},ylabel={Infected or carrying (\%)},xmin=0,xmax=8,ymin=0,ymax=5,legend pos=north east]
+\addplot[ca]coordinates{(0,.01)(.25,.049)(.417,.171)(.5,.315)(.583,.568)(.667,.987)(.75,1.612)(.833,2.402)(.917,3.185)(1,3.731)(1.25,3.461)(1.5,2.293)(1.75,1.518)(2,1.131)(2.25,.979)(2.5,.973)(2.75,1.067)(3,1.224)(3.25,1.393)(3.5,1.514)(3.75,1.556)(4,1.529)(4.5,1.411)(5,1.351)(5.5,1.365)(6,1.397)(6.5,1.407)(7,1.398)(8,1.386)};
+\addplot[cc]coordinates{(0,1)(.083,.74)(.167,.897)(.25,1.083)(.417,1.501)(.583,1.878)(.75,2.085)(.833,2.109)(1,2.029)(1.25,1.756)(1.5,1.493)(1.75,1.319)(2,1.238)(2.25,1.23)(2.5,1.271)(3,1.4)(3.5,1.455)(4,1.424)(4.5,1.387)(5,1.38)(6,1.398)(7,1.392)(8,1.389)};
+\addplot[cd]coordinates{(0,5)(.083,1.545)(.167,1.189)(.25,.957)(.333,.796)(.5,.607)(.667,.527)(.833,.515)(1,.557)(1.25,.725)(1.5,1.028)(1.75,1.416)(2,1.724)(2.25,1.81)(2.5,1.711)(2.75,1.548)(3,1.408)(3.25,1.322)(3.5,1.29)(4,1.336)(4.5,1.412)(5,1.43)(5.5,1.407)(6,1.387)(7,1.392)(8,1.393)};
+\addplot[black,dashed]coordinates{(0,1)(.083,.33)(.167,.256)(.25,.203)(.333,.162)(.5,.106)(.75,.06)(1,.035)(1.5,.014)(2,.006)(8,0)};
+\addplot[black,dashed]coordinates{(0,5)(.083,1.051)(.167,.686)(.25,.462)(.333,.316)(.5,.156)(.75,.061)(1,.027)(2,.002)(8,0)};
+\legend{$\mathcal{R}_0=1.5$: 0.01\% infected,1\% infected,5\% infected,$\mathcal{R}_0=0.9$}
+\end{axis}\end{tikzpicture}
+\caption{(a) Endemic level against the effective vaccination rate for three levels of environmental clearance, from \eqref{eq:ee}. (b) Solutions from different initial states: $\Rz=1.5$ (solid) and $\Rz=0.9$ (dashed). The initially immune share is 0, 20 and 50\% for 0.01, 1 and 5\% infected.}\label{fig:traj}
+\end{figure}
+
+\subsection{When does treating mild infection reduce transmission?}At baseline, \eqref{eq:eta} gives $\eta_c^*=0.66$. If a carrier is less than about two thirds as infectious per day as a symptomatic case, treating mild infection lowers $\Rz$; otherwise it raises it. Figure~\ref{fig:treat} shows both regimes. Each curve is rescaled to $\Rz=1.5$ at the baseline 30\% treated. Raising the treated proportion to 60\% changes $\Rz$ to 1.27 when $\eta_c=0.25$, but to 1.58 when $\eta_c=1$.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[title={(a) Reproduction number},xlabel={Proportion of mild cases treated},ylabel={$\mathcal{R}_0$},xmin=0,xmax=.9,ymin=.5,ymax=2.5,legend pos=north east,legend columns=4]
+\addplot[cc]coordinates{(0,1.921)(.9,.658)};\addplot[ca]coordinates{(0,1.73)(.9,1.04)};\addplot[cd]coordinates{(0,1.564)(.9,1.372)};\addplot[cb]coordinates{(0,1.418)(.9,1.664)};
+\addplot[black,dotted]coordinates{(0,1)(.9,1)};\legend{$\eta_c=0.1$,$0.25$,$0.5$,$1$}
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={(b) Invasive disease},xlabel={Proportion of mild cases treated},ylabel={Invasive cases per 100\,000 per year},xmin=0,xmax=.9,ymin=0,ymax=500]
+\addplot[cc]coordinates{(0,452.5)(.1,376.1)(.2,300.7)(.3,227)(.4,156)(.5,89.3)(.6,29.4)(.66,0)(.9,0)};
+\addplot[ca]coordinates{(0,398.3)(.1,339.1)(.2,281.8)(.3,227)(.4,175.4)(.5,127.8)(.6,85.3)(.7,49.3)(.8,21.4)(.9,4)};
+\addplot[cd]coordinates{(0,340.3)(.1,301.8)(.2,264)(.3,227)(.4,190.9)(.5,155.9)(.6,121.9)(.7,89.2)(.8,57.9)(.9,28.1)};
+\addplot[cb]coordinates{(0,278.3)(.1,264.4)(.2,247.3)(.3,227)(.4,203.6)(.5,177.2)(.6,147.7)(.7,115.2)(.8,79.8)(.9,41.4)};
+\end{axis}\end{tikzpicture}
+\caption{Effect of treating mild infection at the endemic equilibrium for four values of the relative infectiousness of carriers $\eta_c$. The threshold is $\eta_c^*=0.66$. Curves meet at the baseline (30\% treated, $\Rz=1.5$).}\label{fig:treat}
+\end{figure}
+
+A higher $\Rz$ does not mean more invasive disease. In the model, treatment also removes people before they progress. For $\eta_c=1$, raising the treated proportion from 30\% to 60\% increases all infections by 14\% but lowers invasive cases by 35\% (Figure~\ref{fig:treat}(b)). This benefit rests on the assumption that antibiotics given for mild illness prevent invasion, which the trials summarised in \cite{onwuezobe} did not establish. Table~\ref{tab:rob} tests this and a second favourable assumption, that people do not transmit while on treatment. If treated cases progress as often as untreated ones, the change in invasive disease simply follows the change in infections. If they remain as infectious as untreated cases for the three days of treatment, $\eta_c^*$ falls from 0.66 to 0.26. If both assumptions fail, doubling the treated proportion has almost no benefit for $\eta_c=0.25$ and increases invasive disease by 18\% for $\eta_c=0.75$. The benefit of treating mild illness therefore depends on facts about treatment that have not been measured for iNTS strains.
+
+\begin{table}[t]\centering\small
+\caption{Percentage of infections and invasive cases averted over ten years when 60\% instead of 30\% of mild cases are treated, under different assumptions about treated cases. Each version is refitted to $\Rz=1.5$ and 227 invasive cases per 100\,000 per year. A negative value is an increase.}\label{tab:rob}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{$\eta_c=0.25$} & \multicolumn{2}{c}{$\eta_c=0.75$}\\ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+Assumption about treated mild cases & Infections & Invasive & Infections & Invasive\\ \midrule
+No progression, no transmission (baseline) & 42 & 67 & $-3$ & 41\\
+Progress as often as untreated cases & 42 & 42 & $-3$ & $-3$\\
+As infectious as untreated cases ($\eta_T=1$) & 1 & 44 & $-19$ & 32\\
+Both & 1 & 1 & $-18$ & $-18$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Figure~\ref{fig:crit} shows how the threshold depends on carriage. Longer carriage, or a larger extra risk of carriage after treatment, lowers it. With a mean duration of carriage of 100 days and $p_1=0.315$, a carrier only one third as infectious as a mild case is enough for treatment to increase transmission. For invasive disease the corresponding condition in Theorem~\ref{thm:treat} holds at baseline, and treatment is needed in any case to prevent death.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[title={(a) Critical infectiousness of carriers},xlabel={Carriage probability after treatment, $p_1$},ylabel={$\eta_c^*$},xmin=.16,xmax=.6,ymin=0,ymax=2,legend pos=north east]
+\addplot[cc]coordinates{(.285,2)(.3,1.811)(.345,1.364)(.39,1.094)(.435,.913)(.48,.784)(.525,.686)(.57,.611)};
+\addplot[ca]coordinates{(.214,1.94)(.225,1.597)(.255,1.079)(.3,.725)(.345,.546)(.39,.438)(.435,.366)(.48,.314)(.525,.275)(.57,.245)};
+\addplot[cb]coordinates{(.188,1.968)(.2,1.336)(.225,.8)(.27,.465)(.315,.328)(.36,.253)(.405,.206)(.45,.174)(.495,.15)(.54,.132)(.585,.118)};
+\addplot[only marks,mark=*,black]coordinates{(.31,.664)};
+\legend{20 days,50 days,100 days,baseline}
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={(b) What drives the effect of treatment},xbar,bar width=5pt,xlabel={Partial rank correlation},xmin=-1,xmax=1,ymin=.4,ymax=8.6,ytick={1,...,8},yticklabels={$\eta_2$,$p_2$,treated,$r$,$\sigma$,$p_1/p_0$,$p_0$,$\eta_c$},every axis plot/.append style={line width=.3pt}]
+\addplot[fill=ca!60,draw=ca]coordinates{(-.07,1)(-.09,2)(-.17,3)(.57,4)(-.67,5)(.72,6)(.75,7)(.82,8)};
+\end{axis}\end{tikzpicture}
+\caption{(a) Relative infectiousness of carriers above which treating mild infection raises $\Rz$, for mean carriage durations of 20, 50 and 100 days. (b) Partial rank correlations between uncertain parameters and the relative change in $\Rz$ when $\tau_1$ is doubled. Positive values favour an increase in $\Rz$. \emph{Treated} is the baseline proportion of mild cases treated. Not shown: $\tau_2$ (0.09) and all parameters with absolute correlation below 0.05.}\label{fig:crit}
+\end{figure}
+
+\subsection{Backward bifurcation, bistability and cycles when capacity is limited}
+We now apply Section~\ref{sec:cap} to a programme that would treat 60\% of mild cases if capacity were unlimited, with $\eta_c=0.25$. This gives $\Rz=1.27$, and 32 people per 100\,000 would start treatment each day at the endemic equilibrium. The critical capacity $\tau_1/h_c$ is 22 per 100\,000 per day. With less than this the bifurcation is backward. A capacity that falls short of the endemic demand by about one third is therefore enough to change the type of bifurcation.
+
+Figure~\ref{fig:cap}(a) shows the equilibria computed from \eqref{eq:branch}. With a capacity of 7 per 100\,000 per day the endemic branch extends down to $\mathcal{R}_c=0.91$, and with a capacity of 2 down to $0.83$. In the first case the vaccination rate needed to remove every endemic equilibrium rises from 5.8\% to 8.7\% per year, and in the second to 11.6\%. Between $\mathcal{R}_c$ and 1 the outcome can depend on the initial state. In Figure~\ref{fig:cap}(c), with $\Rz=0.95$, an outbreak that starts with 100 mild cases per 100\,000 dies out, while one that starts with 300 leads to persistent disease at about 140 invasive cases per 100\,000 per year.
+
+Limited capacity also destabilises the endemic equilibrium. We followed the eigenvalues of the Jacobian along the endemic branch and found a curve of Hopf bifurcations (Figure~\ref{fig:cap}(b)). To the right of $\Rz=1$ it encloses a region, for capacities between about 13 and 29 per 100\,000 per day, in which both equilibria are unstable. Simulations there converge to sustained cycles. With a capacity of 18 and $\Rz=1.03$, invasive disease varies between 35 and 296 cases per 100\,000 per year with a period of six years (Figure~\ref{fig:cap}(d)); the periods we found ranged from 4.2 to 9.0 years. For $\Rz<1$, endemic equilibria between the fold and the Hopf curve are unstable, and infection died out in our simulations. No cycles occur if capacity is ample. For $\eta_c=0.75$, where treatment raises $\Rz$, the bifurcation is forward at any capacity, as Theorem~\ref{thm:cap} states. The predicted direction agreed with the slope of \eqref{eq:branch} at $\Rz=1$ in all of 2000 random parameter sets, drawn with $h$ at least 2\% away from $h_c$.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[title={(a) Equilibria for three capacities},xlabel={$\mathcal{R}_0$},ylabel={Invasive cases per 100\,000 per year},xmin=.8,xmax=1.3,ymin=0,ymax=480,legend pos=north west]
+\addplot[ca]coordinates{(1,0)(1.02,8)(1.04,15.5)(1.07,26.3)(1.11,39.9)(1.16,55.4)(1.25,80.4)(1.4,114.8)};
+\addplot[cd]coordinates{(.9154,92.5)(.9261,110.7)(.9461,136.8)(.9761,168.4)(1.016,203.8)(1.066,241.8)(1.156,298.9)(1.306,373.6)};
+\addplot[cb]coordinates{(.8264,47.8)(.8281,56.1)(.8341,70.1)(.8461,89.3)(.8661,114.6)(.8961,146.5)(.9361,183.4)(.9861,223.8)(1.076,285.4)(1.226,366.5)(1.426,447.3)};
+\addplot[cd,dashed]coordinates{(1,0)(.9783,4.6)(.9612,9.2)(.9479,13.8)(.9373,18.3)(.929,22.9)(.9225,27.5)(.9174,32.1)(.9106,41.3)(.9071,50.5)(.9061,59.6)(.9081,73.9)(.9154,92.5)};
+\addplot[cb,dashed]coordinates{(1,0)(.9371,3.4)(.9007,6.8)(.8775,10.2)(.8619,13.6)(.8509,17)(.843,20.4)(.8373,23.8)(.8332,27.2)(.8283,34)(.8263,40.8)(.8264,47.8)};
+\legend{unlimited,7 per day,2 per day}
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={(b) Regions of long-term behaviour},xlabel={Capacity (per 100\,000 per day)},ylabel={$\mathcal{R}_0$},xmin=0,xmax=35,ymin=.75,ymax=1.2]
+\addplot[black]coordinates{(0,1)(35,1)};
+\addplot[ca]coordinates{(.5,.7795)(1,.7988)(2,.8261)(4,.8647)(6,.8938)(8,.9174)(10,.9371)(12,.9539)(14,.968)(16,.9797)(18,.9891)(20,.9961)(22,1)};
+\addplot[cb,dashed]coordinates{(1,.7989)(4,.8655)(6,.8993)(8.5,.9384)(10,.9601)(12,.9874)(14,1.012)(16,1.035)(18,1.056)(20,1.074)(22,1.089)(25,1.106)(28,1.111)(28.5,1.106)(29,1.098)(29,1.092)(28.5,1.078)(28,1.069)(25,1.037)(22,1.014)(20,1.002)};
+\node[font=\scriptsize]at(axis cs:22,.87){elimination};
+\node[font=\scriptsize]at(axis cs:5,.96){bistable};
+\node[font=\scriptsize]at(axis cs:21.5,1.045){cycles};
+\node[font=\scriptsize]at(axis cs:12,1.13){stable endemic};
+\end{axis}\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}
+\begin{axis}[title={(c) Bistability, $\mathcal{R}_0=0.95$, capacity 7},xlabel={Years},ylabel={Invasive cases per 100\,000 per year},xmin=0,xmax=15,ymin=0,ymax=480,legend pos=north east]
+\addplot[cb]coordinates{(0,240.9)(0.25,70.22)(0.5,139.8)(0.75,274)(1,411.1)(1.25,425)(1.5,339.4)(1.75,246.3)(2,178.1)(2.25,133.1)(2.5,104.5)(2.75,86.62)(3,76.1)(3.5,70.69)(4,85.91)(4.5,134.1)(5,214.3)(5.5,248.8)(6,208.3)(6.5,159)(7,130.1)(7.5,121.8)(8,131.3)(8.5,155.1)(9,181.1)(9.5,190.7)(10,180.2)(10.5,162.6)(11,149.6)(11.5,145.4)(12,149.6)(12.5,158.9)(13,167.7)(13.5,170.7)(14,167.4)(14.5,161.1)(15,155.9)};
+\addplot[ca]coordinates{(0,80.3)(.25,5.9)(.5,5.6)(1,4.9)(2,3.5)(3,2.3)(5,1)(8,.2)(15,0)};
+\legend{300 initial cases,100 initial cases}
+\end{axis}\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={(d) Long-term cycles, $\mathcal{R}_0=1.03$},xlabel={Years (after 170 years)},ylabel={Invasive cases per 100\,000 per year},xmin=0,xmax=15,ymin=0,ymax=400,legend pos=north east]
+\addplot[cb]coordinates{(0,99.9)(.25,141.9)(.5,204.1)(.75,269.1)(1,296.6)(1.25,270.6)(1.5,217)(1.75,163.5)(2,121.2)(2.25,91)(2.5,70.5)(2.75,56.9)(3,47.9)(3.5,38.6)(4,36)(4.5,38.1)(5,45.9)(5.5,64.9)(5.75,83.8)(6,115.5)(6.25,166.4)(6.5,233.8)(6.75,287.6)(7,291)(7.25,248.9)(7.5,192.9)(7.75,143.7)(8,106.8)(8.25,81.1)(8.5,63.9)(8.75,52.5)(9,45.1)(9.5,37.5)(10,36)(10.5,39.1)(11,48.5)(11.5,71.4)(11.75,94.7)(12,133.5)(12.25,192.7)(12.5,259.7)(12.75,295.8)(13,277.6)(13.25,226.3)(13.5,171.6)(13.75,127.2)(14,95.2)(14.25,73.3)(14.5,58.7)(15,42.9)};
+\addplot[ca]coordinates{(0,47.6)(15,47.5)};
+\legend{capacity 18,capacity 30}
+\end{axis}\end{tikzpicture}
+\caption{Limited capacity to treat mild cases, for a programme that treats 60\% of them when capacity is unlimited ($\eta_c=0.25$). Capacities are numbers starting treatment per 100\,000 people per day. (a) Endemic equilibria; dashed parts are unstable. (b) Fold curve $\mathcal{R}_c$ (blue), Hopf curve (orange, dashed) and $\Rz=1$ (black). In the narrow strip between the fold and Hopf curves below $\Rz=1$, infection died out in simulations. (c) Two outbreaks in a susceptible population. (d) Sustained cycles and a stable equilibrium.}\label{fig:cap}
+\end{figure}
+
+\subsection{Sensitivity and uncertainty}The normalised forward sensitivity indices of $\Rz$ at baseline are $-0.46$ for $r$, $+0.43$ for $\eta_c$, $-0.42$ for $\sigma$, $+0.33$ for $\beta_f$, $-0.33$ for $\delta_F$, $+0.23$ for $p_0$, $+0.19$ for $p_1$ and $-0.11$ for $\tau_1$. The indices of $z$, $\tau_2$, $\delta_2$ and $\delta_3$ are below $0.01$ in absolute value, because invasive disease is rare and brief. With $\nu$ at 10\% per year the indices of $\nu$ and $\varepsilon$ are $-0.32$ and $+0.29$: the duration of vaccine protection matters nearly as much as the vaccination rate.
+
+To account for uncertainty we drew 4000 parameter sets by Latin hypercube sampling, uniformly over the ranges in Table~\ref{tab:par}. The median critical value $\eta_c^*$ was 0.55 (95\% range 0.11--4.4). Doubling $\tau_1$ raised $\Rz$ in 43\% of the sets, with a median change of $-1.1\%$ and a 95\% range from $-19\%$ to $+12\%$. The sign agreed with Corollary~\ref{cor:eta} in every set. Doubling $\delta_F$ always lowered $\Rz$, by 21\% in the median (3--39\%). The infectiousness of carriers and the two carriage probabilities have the strongest influence on whether treatment helps (Figure~\ref{fig:crit}(b)). The proportion of 43\% describes our ranges, not a probability for any real setting.
+
+\subsection{Single and combined interventions}
+Table~\ref{tab:thr} gives the thresholds for elimination. Vaccination alone is sufficient if the rate in \eqref{eq:nuc} can be sustained. Sanitation alone is sufficient only if $\Rz$ is close to one. For treatment, increasing the treated proportion can reach $\Rz<1$ only when carriers are weakly infectious.
+
+\begin{table}[t]\centering\small
+\caption{Requirements for $\Rz<1$ when one intervention is changed. \emph{No} means that no level is sufficient.}\label{tab:thr}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\Rn$ & 1.1 & 1.25 & 1.5 & 2 & 3\\ \midrule
+Effective vaccination, \% of susceptibles per year & 2.2 & 5.4 & 10.8 & 21.6 & 43.1\\
+Protected fraction, \% & 9 & 20 & 33 & 50 & 67\\
+Factor on clearance $\delta_F$ & 1.4 & 2.5 & No & No & No\\
+Mild cases treated, \% ($\eta_c=0.25$) & 48 & 69 & 95 & No & No\\
+Mild cases treated, \% ($\eta_c=0.1$) & 40 & 51 & 66 & 83 & No\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:prog} and Figure~\ref{fig:prog} show ten-year programmes that start from the endemic equilibrium. Vaccination at 10\% per year and doubled clearance each leave $\Rz$ above one, but together they lower it to 0.85 and avert 93\% of invasive cases. Doubling the treatment rate of invasive disease hardly changes transmission but averts 23\% of deaths. More treatment of mild cases averts 67\% of invasive cases if $\eta_c=0.25$ and 41\% if $\eta_c=0.75$. In the second case infections rise by 3\%. Sanitation and treatment produce an early fall followed by a partial rebound, as susceptible people accumulate while $\Rz$ is still above one. A short evaluation would therefore overstate their lasting effect.
+
+\begin{table}[t]\centering\small
+\caption{Ten-year programmes from the endemic equilibrium ($\Rz=1.5$). Percentages averted relative to no change; a negative value is an increase.}\label{tab:prog}
+\setlength{\tabcolsep}{4pt}\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{$\eta_c=0.25$} & \multicolumn{4}{c}{$\eta_c=0.75$}\\ \cmidrule(lr){2-5}\cmidrule(l){6-9}
+Programme & $\Rz$ & Infections & Invasive & Deaths & $\Rz$ & Infections & Invasive & Deaths\\ \midrule
+Vaccination, 10\% per year (A) & 1.02 & 63 & 63 & 63 & 1.02 & 61 & 61 & 61\\
+Clearance $\times2$ (B) & 1.25 & 46 & 46 & 46 & 1.25 & 46 & 46 & 46\\
+60\% of mild cases treated (C) & 1.27 & 42 & 67 & 67 & 1.53 & $-3$ & 41 & 41\\
+$\tau_2\times2$ (D) & 1.50 & 0 & 0 & 23 & 1.50 & 0 & 0 & 22\\
+A + B & 0.85 & 93 & 93 & 93 & 0.85 & 91 & 91 & 91\\
+A + B + D & 0.85 & 94 & 93 & 95 & 0.85 & 91 & 91 & 93\\
+A + B + C + D & 0.72 & 97 & 98 & 99 & 0.87 & 89 & 94 & 95\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=6.2cm,xlabel={Years since start},ylabel={Invasive cases per 100\,000 per year},xmin=0,xmax=10,ymin=0,ymax=250,legend style={at={(1.02,1)},anchor=north west},legend cell align=left]
+\addplot[black,dotted]coordinates{(0,227)(10,227)};
+\addplot[ca]coordinates{(0,227)(.5,192.9)(1,155.5)(1.5,132.5)(2,119.7)(3,103)(4,86.1)(5,70.7)(6,58.4)(7,48.9)(8,41.2)(9,34.9)(10,29.8)};
+\addplot[cc]coordinates{(0,227)(.5,88.4)(1,69.7)(1.5,77.1)(2,100.6)(2.5,129.5)(3,146.2)(3.5,145)(4,135.7)(4.5,127.9)(5,124.6)(6,127.2)(7,130.2)(8,129.7)(10,129.4)};
+\addplot[cd]coordinates{(0,227)(.5,59.1)(1,50.3)(1.5,53.2)(2,62.6)(2.5,74.2)(3,82.8)(3.5,85.8)(4,84.3)(5,78.6)(6,77.3)(7,78.6)(8,79.4)(10,79.2)};
+\addplot[cb]coordinates{(0,227)(.5,75.3)(1,42.6)(1.5,29.2)(2,22)(3,12.7)(4,6.2)(5,2.4)(6,.7)(7,.2)(8,0)(10,0)};
+\legend{No change,A: vaccination,B: clearance $\times2$,C: mild treatment,A + B}
+\end{axis}\end{tikzpicture}
+\caption{Invasive disease under four of the programmes in Table~\ref{tab:prog}, with $\eta_c=0.25$. Points are joined at half-yearly or yearly intervals.}\label{fig:prog}
+\end{figure}
+
+\subsection{How certain are the programme results?}
+The percentages in Table~\ref{tab:prog} belong to one parameter set. We repeated the calculation for 1000 Latin hypercube samples from the ranges in Table~\ref{tab:par}, with $\Rz$ between 1.05 and 3, invasive incidence between 152 and 341 per 100\,000 per year \cite{ao}, and $z$ fitted to the incidence each time. Table~\ref{tab:unc} shows that the baseline is optimistic. The combination of vaccination and sanitation averts a median of 61\% of invasive cases instead of 93\%, and it brings $\Rz$ below one in 37\% of the sets. The ranking is more robust than the size: the combination averts at least ten percentage points more than the better of the two single measures in 68\% of the sets. Treating more mild cases increases infections in 40\% of the sets, although under the baseline assumptions about treated cases it still lowers invasive disease.
+
+\begin{table}[t]\centering\small
+\caption{Percentage averted over ten years in 1000 parameter sets: median (95\% range). The last column is the share of sets in which the programme gives $\Rz<1$. Programmes as in Table~\ref{tab:prog}.}\label{tab:unc}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Programme & Infections & Invasive cases & Deaths & $\Rz<1$ (\%)\\ \midrule
+A: vaccination & 24 (10 to 87) & 24 (10 to 87) & 24 (10 to 87) & 16\\
+B: clearance $\times2$ & 30 (3 to 99) & 30 (3 to 99) & 30 (3 to 99) & 12\\
+C: 60\% of mild cases treated & 4 ($-66$ to 99) & 46 (11 to 99) & 46 (11 to 99) & 6\\
+D: $\tau_2\times2$ & 0 (0 to 4) & 0 (0 to 4) & 14 (9 to 28) & 0\\
+A + B & 61 (20 to 99) & 61 (20 to 99) & 61 (20 to 99) & 37\\
+A + B + D & 61 (20 to 99) & 61 (20 to 99) & 67 (29 to 99) & 37\\
+A + B + C + D & 70 (12 to 100) & 84 (47 to 100) & 86 (55 to 100) & 42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Seasonal transmission}
+In Blantyre, Malawi, the risk of iNTS disease rises soon after the rains begin \cite{thindwa}. To see whether seasonality changes our conclusions, we replaced $\beta_f$ by $\beta_f\{1+A\cos(2\pi t/365)\}$. After transients the solution repeats every year (Figure~\ref{fig:season}). Invasive disease peaks about 50 days after environmental transmission does, and the ratio of peak to trough is 1.6, 2.6 and 6.5 for $A=0.25$, 0.5 and 1. The annual mean changes little, from 227 to 228, 230 and 239 cases per 100\,000. The epidemic threshold, computed from the Floquet multipliers of the infected subsystem, is a time-averaged $\Rz$ of 0.997 for $A=0.5$ and 0.986 for $A=1$. The share of invasive cases averted by vaccination and sanitation together is 93\% for $A=0.5$ and 92\% for $A=1$. Seasonality of this kind therefore matters for the timing of surveillance and hospital demand, but not for the comparison of programmes.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=5.6cm,xlabel={Days since the peak of environmental transmission},ylabel={Invasive cases per 100\,000 per year},xmin=0,xmax=360,ymin=0,ymax=550,legend pos=north east]
+\addplot[black,dotted]coordinates{(0,227)(360,227)};
+\addplot[cc]coordinates{(0,261.5)(15,272.9)(30,281.3)(45,285.6)(60,285.2)(75,280.2)(90,271.2)(120,245.1)(150,216.5)(180,193.5)(210,180.2)(240,177.6)(270,185.7)(300,203.6)(330,229.2)(360,257.1)};
+\addplot[ca]coordinates{(0,293.9)(15,320.8)(30,341.4)(45,352.4)(60,351.8)(75,339.4)(90,317.3)(120,257.9)(150,200.7)(180,160.7)(210,140.3)(240,137.3)(270,150.1)(300,179.4)(330,225.9)(360,284.1)};
+\addplot[cb]coordinates{(0,349)(15,417.1)(30,474.2)(45,506.3)(60,504)(75,467.5)(90,406.5)(120,265.1)(150,158.4)(180,102.1)(210,80.9)(240,80.6)(270,97)(300,135.2)(330,208.4)(360,326.2)};
+\legend{no seasonality,$A=0.25$,$A=0.5$,$A=1$}
+\end{axis}\end{tikzpicture}
+\caption{Invasive disease over one year with seasonal environmental transmission of relative amplitude $A$, after 100 years.}\label{fig:season}
+\end{figure}
+
+\section{Discussion}
+The model separates two effects of antibiotic treatment that are often combined. For the patient with invasive disease, treatment is life-saving. In our results, doubling the rate of treatment averts 9 to 28\% of deaths across parameter sets and leaves transmission almost unchanged. For mild infection, the effect on transmission can have either sign. Theorem~\ref{thm:treat} gives the condition: treatment lowers $\Rz$ only if the carriage it creates transmits less than the illness it cuts short. With parameter values from the literature, the threshold lies at a carrier infectiousness of about two thirds of that of a symptomatic case, well inside the range that cannot be ruled out. This gives a transmission argument that points the same way as existing guidance, which does not recommend routine antimicrobial therapy for mild or moderate cases in healthy people \cite{whofact}. The guidance makes exceptions for infants, the elderly and immunocompromised patients, who are the groups at risk of invasive disease, and our results do not argue against treating them.
+
+The same condition governs what happens when services are overwhelmed. If treating mild cases reduces transmission, a programme becomes dependent on its own capacity: with too little of it, $\Rz<1$ no longer guarantees elimination, an outbreak above a critical size can become permanent, and incidence can cycle over several years without any external cause. Backward bifurcation and oscillations caused by saturated treatment are known from simpler models \cite{zhang,satsir}. What our analysis adds is that carriage decides whether they can arise at the threshold, through the condition in Theorem~\ref{thm:cap}. Multi-year waves of iNTS disease have several possible explanations, and our result does not show that treatment capacity caused any of them. It does suggest that programmes should plan capacity for outbreaks and not only for average demand.
+
+Our vaccination results agree in direction with those of Cassese et al.\ \cite{cassese}, who project a large reduction of the burden in children. The threshold \eqref{eq:nuc} shows that the required rate is proportional to the rate at which protection is lost, so the duration of protection should be a primary outcome of vaccine trials. Sanitation has a limit set by the environmental share of transmission. It cannot eliminate infection alone unless this share exceeds $1-1/\Rz$. It is nevertheless valuable in combination, where doubled clearance halves the vaccination rate required at $\Rn=1.5$ (Figure~\ref{fig:bif}(b)). Whether one intervention is enough thus depends on $\Rz$, and our results do not support a general statement that no single measure can succeed.
+
+Asymptomatic carriers contribute through both direct and environmental routes, and they are invisible to surveillance based on cases. They continue to shed bacteria even as symptomatic case numbers decline, which can maintain a low-level reservoir. Control strategies that focus only on symptomatic cases may therefore underestimate the vaccination or sanitation effort required for elimination. Qu et al.\ \cite{qu} identified asymptomatic adults living with HIV and not on ART as the main drivers of transmission in their model. Our analysis supports the same emphasis from a different direction: the infectiousness of carriers, and the extra carriage caused by treatment, decide whether a common intervention helps.
+
+\paragraph{Limitations.}
+The results are conditional on assumptions that data cannot yet settle. The values of $\Rz$, $\phi$ and $\eta_c$ are assumed, so the programme results are illustrations and not forecasts for a country; Table~\ref{tab:unc} shows how wide the range is. Mixing is homogeneous, although the severity of iNTS disease depends strongly on age, HIV, malaria and nutrition; the parameters combine studies in children, adults and different settings. Studies of excretion after treatment concern mainly uncomplicated gastroenteritis, not necessarily the African iNTS lineages. The baseline assumes that treated people neither transmit nor progress, which favours treatment (Table~\ref{tab:rob}). The saturating form \eqref{eq:cap} is a simple description of capacity, no data on capacity were available, and the Hopf curve and cycles are numerical results for one programme. The programme simulations start from an endemic equilibrium, which real settings may not have reached. Animal and food reservoirs are not included, and seasonality enters only through one transmission route. Antimicrobial resistance, a growing threat to the treatment of iNTS disease \cite{feasey}, is also left out and could make the balance of treatment less favourable. Translating the thresholds into recommendations for a population would require calibration to local epidemiological data. On the theoretical side, global stability of the disease-free equilibrium remains open when $\nu>0$, $\omega>\varepsilon$ and $\Rz$ lies just below one, and global stability of the endemic equilibrium is not proved.
+
+\paragraph{Policy implications.}
+Within these limits, four conclusions hold across our scenarios. Rapid treatment of invasive disease should be a priority for preventing deaths. Vaccination that prioritises high-risk groups and improved environmental sanitation reinforce each other, and should be backed by surveillance able to detect asymptomatic carriage. Expanding antibiotic treatment of mild illness in people at low risk should not be assumed to reduce transmission. Where such treatment is part of control, its capacity should be sized for outbreaks.
+\section{Conclusion}
+We developed and analysed a ten-compartment model of iNTS transmission with vaccination, treatment, asymptomatic carriage and environmental contamination. The reproduction number determines the existence of a unique endemic equilibrium and the uniform persistence of infection, the bifurcation at $\Rz=1$ is forward when treatment capacity is unlimited, and the disease-free equilibrium is globally stable under explicit conditions. The effect of treating mild infection on transmission is decided by a simple comparison between the carriage it creates and the illness it shortens. When capacity is limited, the same comparison decides whether the bifurcation can become backward, with bistability and multi-year cycles as possible consequences. Vaccination combined with sanitation was better than either measure alone, but the size of the benefit is uncertain. Field studies that measure the infectiousness of carriers, the excess carriage after treatment in African children, the environmental share of transmission and the capacity to treat would do most to turn these qualitative results into quantitative guidance. Future work should add age and HIV structure and antimicrobial resistance, and fit the model to regional surveillance data.
+\section*{Author Contributions}
+C.K.: conceptualization, formal analysis, writing -- original draft. A.A.-K.: supervision, conceptualization, writing -- review \& editing.
+\section*{Funding}
+This research received no external funding.
+\section*{Conflicts of Interest}
+The authors declare no conflict of interest.
+\section*{Data and Code Availability}
+All numerical results come from three scripts, \texttt{ints.py}, \texttt{extensions.py} and \texttt{hopf.py}, which will be deposited in the repository \cite{code}. No new data were collected.
+% \section*{Use of AI Tools}
+% An AI assistant (Claude, Anthropic) was used in revising the model, deriving and checking the proofs, writing the simulation code, producing the figures and drafting the text. The authors reviewed the content and take full responsibility for it. 
+% AUTHORS: confirm or correct this statement, and deposit the three scripts in the repository, before submission.
+\begin{thebibliography}{99}\small
+\bibitem{alharbi} Alharbi, M.H., Alalhareth, F.K., Ibrahim, M.A. Seasonal mathematical model of salmonellosis transmission and the role of contaminated environments and food products. \emph{Mathematics}, 13 (2025), 322.
+\bibitem{ao} Ao, T.T., Feasey, N.A., Gordon, M.A., Keddy, K.H., Angulo, F.J., Crump, J.A. Global burden of invasive nontyphoidal \emph{Salmonella} disease, 2010. \emph{Emerging Infectious Diseases}, 21 (2015), 941--949.
+\bibitem{aserkoff} Aserkoff, B., Bennett, J.V. Effect of antibiotic therapy in acute salmonellosis on the fecal excretion of salmonellae. \emph{New England Journal of Medicine}, 281 (1969), 636--640.
+\bibitem{bornstein} Bornstein, K., Hungerford, L., Hartley, D., et al. Modeling the potential for vaccination to diminish the burden of invasive non-typhoidal \emph{Salmonella} disease in young children in Mali, West Africa. \emph{PLoS Neglected Tropical Diseases}, 11 (2017), 1--15.
+\bibitem{buchwald} Buchwald, D.S., Blaser, M.J. A review of human salmonellosis: II. Duration of excretion following infection with nontyphi \emph{Salmonella}. \emph{Reviews of Infectious Diseases}, 6 (1984), 345--356.
+\bibitem{cassese} Cassese, D., Dimitri, N., Breghi, G., Spadafina, T. Effectiveness of iNTS vaccination in sub-Saharan Africa. \emph{Scientific Reports}, 15 (2025), 1--7.
+\bibitem{ccsong} Castillo-Chavez, C., Song, B. Dynamical models of tuberculosis and their applications. \emph{Mathematical Biosciences and Engineering}, 1 (2004), 361--404.
+\bibitem{cidrap} Center for Infectious Disease Research and Policy (CIDRAP). Quick takes: \emph{Salmonella}--typhoid vaccine, long-acting malaria drug, rapid viral vs bacterial test. University of Minnesota. \url{https://www.cidrap.umn.edu/salmonella/quick-takes-salmonella-typhoid-vaccine-long-acting-malaria-drug-rapid-viral-vs-bacterial}.
+\bibitem{diekmann} Diekmann, O., Heesterbeek, J.A.P., Metz, J.A.J. On the definition and the computation of the basic reproduction ratio $R_0$ in models for infectious diseases in heterogeneous populations. \emph{Journal of Mathematical Biology}, 28 (1990), 365--382.
+\bibitem{feasey} Feasey, N.A., Dougan, G., Kingsley, R.A., Heyderman, R.S., Gordon, M.A. Invasive non-typhoidal \emph{Salmonella} disease: an emerging and neglected tropical disease in Africa. \emph{The Lancet}, 379 (2012), 2489--2499.
+\bibitem{fred} Federal Reserve Bank of St.\ Louis (World Bank data). Life expectancy at birth, total for Kenya, 2024. \url{https://fred.stlouisfed.org/series/SPDYNLE00INKEN}.
+\bibitem{galmor} Gal-Mor, O. Persistent infection and long-term carriage of typhoidal and nontyphoidal salmonellae. \emph{Clinical Microbiology Reviews}, 32 (2019), e00088-18.
+\bibitem{kariuki} Kariuki, S., Mbae, C., Van Puyvelde, S., et al. High relatedness of invasive multi-drug resistant non-typhoidal \emph{Salmonella} genotypes among patients and asymptomatic carriers in endemic informal settlements in Kenya. \emph{PLoS Neglected Tropical Diseases}, 14 (2020), e0008440.
+\bibitem{kering} Kering, K., et al. Shedding of nontyphoidal \emph{Salmonella} by asymptomatic convalescing children under 5 years as a risk factor for invasive disease in Mukuru informal settlement in Nairobi, Kenya. \emph{Journal of Clinical Microbiology} (2024). \url{https://doi.org/10.1128/jcm.00750-24}.
+\bibitem{code} Kwofie, C. AIMS Thesis 2026 codes repository, 2026. \url{https://github.com/Clifford-Kwofie/AIMS_Thesis_2026}.
+\bibitem{li} Li, J., Ding, M., Han, Z., Ma, J. Persistence of \emph{Salmonella} Typhimurium in well waters from a rural area of Changchun City, China. \emph{International Journal of Environmental Research and Public Health}, 15 (2018), 1090.
+\bibitem{majowicz} Majowicz, S.E., et al. The global burden of nontyphoidal \emph{Salmonella} gastroenteritis. \emph{Clinical Infectious Diseases}, 50 (2010), 882--889.
+\bibitem{onwuezobe} Onwuezobe, I.A., Oshun, P.O., Odigwe, C.C. Antimicrobials for treating symptomatic non-typhoidal \emph{Salmonella} infection. \emph{Cochrane Database of Systematic Reviews}, 2012, Issue 11, CD001167.
+\bibitem{patel} Patel, P.D., Liang, Y., Meiring, J.E., et al. Efficacy of typhoid conjugate vaccine: final analysis of a 4-year, phase 3, randomised controlled trial in Malawian children. \emph{The Lancet}, 403 (2024), 459--468.
+\bibitem{qu} Qu, Z., McMahon, B.H., Perkins, D.J., Hyman, J.M. Staged progression epidemic models for the transmission of invasive nontyphoidal \emph{Salmonella} (iNTS) with treatment. \emph{Mathematical Biosciences and Engineering}, 18 (2021), 1529--1549.
+\bibitem{satsir} Rivero-Esquivel, E., \'Avila-Vales, E., Garc\'ia-Almeida, G.E. Stability and bifurcation analysis of a SIR model with saturated incidence rate and saturated treatment. arXiv:1501.06179 (2015).
+\bibitem{siettos} Siettos, C.I., Russo, L. Mathematical modeling of infectious disease dynamics. \emph{Virulence}, 4 (2013), 295--306.
+\bibitem{thieme} Thieme, H.R. Persistence under relaxed point-dissipativity (with application to an endemic model). \emph{SIAM Journal on Mathematical Analysis}, 24 (1993), 407--435.
+\bibitem{thindwa} Thindwa, D., Chipeta, M.G., Henrion, M.Y.R., Gordon, M.A. Distinct climate influences on the risk of typhoid compared to invasive non-typhoid \emph{Salmonella} disease in Blantyre, Malawi. \emph{Scientific Reports}, 9 (2019), 20310.
+\bibitem{uche} Uche, I.V., MacLennan, C.A., Saul, A. A systematic review of the incidence, risk factors and case fatality rates of invasive nontyphoidal \emph{Salmonella} (iNTS) disease in Africa (1966 to 2014). \emph{PLoS Neglected Tropical Diseases}, 11 (2017), e0005118.
+\bibitem{vdd} van den Driessche, P., Watmough, J. Reproduction numbers and sub-threshold endemic equilibria for compartmental models of disease transmission. \emph{Mathematical Biosciences}, 180 (2002), 29--48.
+\bibitem{voottipruex} Voottipruex, P., Patanarapeelert, N., Patanarapeelert, K. Treatment failure and the threshold of disease extinction. \emph{Infectious Disease Modelling} (2024). \url{https://doi.org/10.1016/j.idm.2024.12.007}.
+\bibitem{whofood} World Health Organization. WHO estimates of the global burden of foodborne diseases: Foodborne Disease Burden Epidemiology Reference Group 2007--2015, 2015. \url{https://www.who.int/publications/i/item/9789241565165}.
+\bibitem{whofact} World Health Organization. \emph{Salmonella} (non-typhoidal): fact sheet. \url{https://www.who.int/news-room/fact-sheets/detail/salmonella-(non-typhoidal)}.
+\bibitem{zhang} Zhang, X., Liu, X. Backward bifurcation of an epidemic model with saturated treatment function. \emph{Journal of Mathematical Analysis and Applications}, 348 (2008), 433--443.
+\end{thebibliography}\end{document}
