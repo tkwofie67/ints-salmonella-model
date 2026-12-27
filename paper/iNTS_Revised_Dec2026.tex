@@ -18,14 +18,14 @@
 \newcommand{\Rz}{\mathcal{R}_0}
 \newcommand{\Rn}{\mathcal{R}_{00}}
 
-\title{Treatment, Carriage and Control in a Mathematical Model of Invasive Non-Typhoidal \emph{Salmonella} (iNTS) Disease}
-\author[1]{Clifford Kwofie}
-\author[2]{Theophilus Kwofie \thanks{Corresponding author: tkwofie@asu.edu}}
+\title{Treatment, Carriage and Control in a Mathematical Model of Invasive Non-Typhoidal \emph{Salmonella} Disease}
+\author[a]{Clifford Kwofie}
+\author[b]{Theophilus Kwofie\thanks{Corresponding author: tkwofie@asu.edu}}
 
-\author[3]{Agnes Adom-Konadu}
-\affil[1]{African Institute for Mathematical Sciences (AIMS), Ghana}
-\affil[2]{School of Mathematical and Statistical Sciences, Arizona State University}
-\affil[3]{Department of Mathematics, University of Cape Coast, Ghana}
+\author[c]{Agnes Adom-Konadu}
+\affil[a]{African Institute for Mathematical Sciences (AIMS) Ghana, 1 Shoppers Street, Manet, Spintex, Accra, Ghana}
+\affil[b]{School of Mathematical and Statistical Sciences, Arizona State University, Tempe, AZ 85287, USA}
+\affil[c]{Department of Mathematics, University of Cape Coast, University Post Office, Cape Coast, Ghana}
 \date{}
 
 \usepackage{xurl}
@@ -34,7 +34,7 @@
 
 \begin{abstract}
 Invasive non-typhoidal \emph{Salmonella} (iNTS) disease is a major cause of bloodstream infection in sub-Saharan Africa. Antibiotics save lives in invasive disease, but in uncomplicated infection they can prolong faecal excretion and so add to the pool of asymptomatic carriers. We study this trade-off in a ten-compartment model with vaccination, mild and invasive infection, treatment of both, carriage and environmental contamination. If treatment capacity is not limited, a unique endemic equilibrium exists exactly when the basic reproduction number $\Rz$ exceeds one, infection then persists, and the bifurcation at $\Rz=1$ is forward. Treating mild infection lowers $\Rz$ if and only if the onward transmission expected from the carriage it creates is smaller than that of an untreated mild case. With literature-based parameters, this holds if a carrier is less than about 0.66 times as infectious as a symptomatic case. When capacity is limited, the same condition decides the direction of the bifurcation: if treatment lowers $\Rz$, a small enough capacity makes the bifurcation backward, and infection can persist for $\Rz<1$. Numerically we also find sustained epidemic cycles with periods of four to nine years. In an illustrative setting with $\Rz=1.5$, vaccination combined with doubled environmental clearance averted 93\% of invasive cases over ten years, but over 1000 parameter sets the median was 61\% (95\% range 20--99\%). The infectiousness of carriers, the environmental share of transmission and the capacity to treat are the quantities most needed from field studies.\par
-\medskip\noindent\textbf{Keywords:} invasive non-typhoidal \emph{Salmonella}; asymptomatic carriage; antibiotic treatment; vaccination; environmental transmission; basic reproduction number; Lyapunov function; backward bifurcation; Hopf bifurcation.\end{abstract}
+\medskip\noindent\textbf{Keywords:} invasive non-typhoidal \emph{Salmonella}; asymptomatic carriage; antibiotic treatment; vaccination; environmental transmission; backward bifurcation; Hopf bifurcation.\end{abstract}
 
 \section{Introduction}
 Invasive non-typhoidal \emph{Salmonella} (iNTS) disease is a bloodstream infection caused by certain \emph{Salmonella enterica} serovars that, unlike ordinary non-typhoidal \emph{Salmonella} (NTS) gastroenteritis, invade the bloodstream and cerebrospinal fluid to cause bacteremia, sepsis, or meningitis \cite{feasey}. Its burden is much more severe in young children, malnourished individuals, and people living with HIV. A systematic review of African studies reports an average case fatality rate of 19\% \cite{uche}, and the incidence in Africa has been estimated at 227 cases per 100\,000 people per year, the highest of any region \cite{ao}. The World Health Organization estimates that contaminated food causes roughly 600 million illnesses and 420\,000 deaths annually worldwide \cite{whofood}, and \emph{Salmonella} infections are a major contributor to this burden \cite{majowicz}. No vaccine against iNTS disease is licensed; candidates are in clinical trials \cite{cidrap}.
@@ -82,7 +82,7 @@ All parameters are positive except that $\nu\ge0$, and $0<p_0,p_1,p_2<1$. The st
 \draw[->,dashed,cb](F.west)to[out=180,in=-45]node[l]{$\beta_f$}(1.2,-.15);
 \draw[->](F.south)--node[l,right]{$\delta_F$}+(0,-.6);
 \end{tikzpicture}
-\caption{Structure of the model. Solid arrows are movements of people (and clearance of bacteria), dashed arrows are shedding and environmental exposure. Natural death at rate $\mu$ from every human class is not drawn. Red arrows are deaths from invasive disease. The classes $I_1$, $I_2$ and $C$ (orange) transmit directly.}\label{fig:flow}
+\caption{Structure of the model. Solid arrows are movements of people (and clearance of bacteria), dashed arrows are shedding and environmental exposure. Natural death at rate $\mu$ from every human class is not drawn. Red arrows are deaths from invasive disease. The classes $I_1$, $I_2$ and $C$ (orange) transmit directly. Prepared with the help of Claude (Anthropic).}\label{fig:flow}
 \end{figure}
 
 \subsection{Governing equations}
@@ -277,7 +277,7 @@ Two quantities cannot be identified from incidence data alone. The first is $\Rz
 \addplot[cc]coordinates{(1,.0216)(1.1,.015)(1.2,.0084)(1.3,.0031)(1.375,0)};
 \legend{$\mathcal{R}_{00}=3$,$2$,$1.5$,$1.1$}
 \end{axis}\end{tikzpicture}
-\caption{(a) Endemic (rising curve) and disease-free equilibria; the dashed part is unstable. (b) Combinations of effective vaccination and environmental clearance that give $\Rz=1$, for four values of $\Rn$ and $\phi=1/3$. Above each curve $\Rz<1$, and the disease-free equilibrium is locally stable.}\label{fig:bif}
+\caption{(a) Endemic (rising curve) and disease-free equilibria; the dashed part is unstable. (b) Combinations of effective vaccination and environmental clearance that give $\Rz=1$, for four values of $\Rn$ and $\phi=1/3$. Above each curve $\Rz<1$, and the disease-free equilibrium is locally stable. Prepared with the help of Claude (Anthropic).}\label{fig:bif}
 \end{figure}
 
 Figure~\ref{fig:traj}(a) uses vaccination as the bifurcation parameter. Invasive disease falls almost linearly with $\nu$ and disappears at $\nu_c$, which is 10.8\% per year at current clearance, 5.4\% if clearance is doubled and 2.7\% if it is multiplied by four. Figure~\ref{fig:traj}(b) shows solutions from three very different initial states. For $\Rz=0.9$ all of them tend to the disease-free equilibrium. For $\Rz=1.5$ they tend to the same endemic equilibrium through damped oscillations with a period of about 2.8 years and a damping time of 1.2 years, so an introduction into a susceptible population is followed by a large first epidemic and smaller later waves.
@@ -301,7 +301,7 @@ We also tested the gap left by Theorem~\ref{thm:gas}. We drew 1000 random parame
 \addplot[black,dashed]coordinates{(0,5)(.083,1.051)(.167,.686)(.25,.462)(.333,.316)(.5,.156)(.75,.061)(1,.027)(2,.002)(8,0)};
 \legend{$\mathcal{R}_0=1.5$: 0.01\% infected,1\% infected,5\% infected,$\mathcal{R}_0=0.9$}
 \end{axis}\end{tikzpicture}
-\caption{(a) Endemic level against the effective vaccination rate for three levels of environmental clearance, from \eqref{eq:ee}. (b) Solutions from different initial states: $\Rz=1.5$ (solid) and $\Rz=0.9$ (dashed). The initially immune share is 0, 20 and 50\% for 0.01, 1 and 5\% infected.}\label{fig:traj}
+\caption{(a) Endemic level against the effective vaccination rate for three levels of environmental clearance, from \eqref{eq:ee}. (b) Solutions from different initial states: $\Rz=1.5$ (solid) and $\Rz=0.9$ (dashed). The initially immune share is 0, 20 and 50\% for 0.01, 1 and 5\% infected. Prepared with the help of Claude (Anthropic).}\label{fig:traj}
 \end{figure}
 
 \subsection{When does treating mild infection reduce transmission?}At baseline, \eqref{eq:eta} gives $\eta_c^*=0.66$. If a carrier is less than about two thirds as infectious per day as a symptomatic case, treating mild infection lowers $\Rz$; otherwise it raises it. Figure~\ref{fig:treat} shows both regimes. Each curve is rescaled to $\Rz=1.5$ at the baseline 30\% treated. Raising the treated proportion to 60\% changes $\Rz$ to 1.27 when $\eta_c=0.25$, but to 1.58 when $\eta_c=1$.
@@ -319,7 +319,7 @@ We also tested the gap left by Theorem~\ref{thm:gas}. We drew 1000 random parame
 \addplot[cd]coordinates{(0,340.3)(.1,301.8)(.2,264)(.3,227)(.4,190.9)(.5,155.9)(.6,121.9)(.7,89.2)(.8,57.9)(.9,28.1)};
 \addplot[cb]coordinates{(0,278.3)(.1,264.4)(.2,247.3)(.3,227)(.4,203.6)(.5,177.2)(.6,147.7)(.7,115.2)(.8,79.8)(.9,41.4)};
 \end{axis}\end{tikzpicture}
-\caption{Effect of treating mild infection at the endemic equilibrium for four values of the relative infectiousness of carriers $\eta_c$. The threshold is $\eta_c^*=0.66$. Curves meet at the baseline (30\% treated, $\Rz=1.5$).}\label{fig:treat}
+\caption{Effect of treating mild infection at the endemic equilibrium for four values of the relative infectiousness of carriers $\eta_c$. The threshold is $\eta_c^*=0.66$. Curves meet at the baseline (30\% treated, $\Rz=1.5$). Prepared with the help of Claude (Anthropic).}\label{fig:treat}
 \end{figure}
 
 A higher $\Rz$ does not mean more invasive disease. In the model, treatment also removes people before they progress. For $\eta_c=1$, raising the treated proportion from 30\% to 60\% increases all infections by 14\% but lowers invasive cases by 35\% (Figure~\ref{fig:treat}(b)). This benefit rests on the assumption that antibiotics given for mild illness prevent invasion, which the trials summarised in \cite{onwuezobe} did not establish. Table~\ref{tab:rob} tests this and a second favourable assumption, that people do not transmit while on treatment. If treated cases progress as often as untreated ones, the change in invasive disease simply follows the change in infections. If they remain as infectious as untreated cases for the three days of treatment, $\eta_c^*$ falls from 0.66 to 0.26. If both assumptions fail, doubling the treated proportion has almost no benefit for $\eta_c=0.25$ and increases invasive disease by 18\% for $\eta_c=0.75$. The benefit of treating mild illness therefore depends on facts about treatment that have not been measured for iNTS strains.
@@ -352,7 +352,7 @@ Figure~\ref{fig:crit} shows how the threshold depends on carriage. Longer carria
 \begin{axis}[title={(b) What drives the effect of treatment},xbar,bar width=5pt,xlabel={Partial rank correlation},xmin=-1,xmax=1,ymin=.4,ymax=8.6,ytick={1,...,8},yticklabels={$\eta_2$,$p_2$,treated,$r$,$\sigma$,$p_1/p_0$,$p_0$,$\eta_c$},every axis plot/.append style={line width=.3pt}]
 \addplot[fill=ca!60,draw=ca]coordinates{(-.07,1)(-.09,2)(-.17,3)(.57,4)(-.67,5)(.72,6)(.75,7)(.82,8)};
 \end{axis}\end{tikzpicture}
-\caption{(a) Relative infectiousness of carriers above which treating mild infection raises $\Rz$, for mean carriage durations of 20, 50 and 100 days. (b) Partial rank correlations between uncertain parameters and the relative change in $\Rz$ when $\tau_1$ is doubled. Positive values favour an increase in $\Rz$. \emph{Treated} is the baseline proportion of mild cases treated. Not shown: $\tau_2$ (0.09) and all parameters with absolute correlation below 0.05.}\label{fig:crit}
+\caption{(a) Relative infectiousness of carriers above which treating mild infection raises $\Rz$, for mean carriage durations of 20, 50 and 100 days. (b) Partial rank correlations between uncertain parameters and the relative change in $\Rz$ when $\tau_1$ is doubled. Positive values favour an increase in $\Rz$. \emph{Treated} is the baseline proportion of mild cases treated. Not shown: $\tau_2$ (0.09) and all parameters with absolute correlation below 0.05. Prepared with the help of Claude (Anthropic).}\label{fig:crit}
 \end{figure}
 
 \subsection{Backward bifurcation, bistability and cycles when capacity is limited}
@@ -396,7 +396,7 @@ Limited capacity also destabilises the endemic equilibrium. We followed the eige
 \addplot[ca]coordinates{(0,47.6)(15,47.5)};
 \legend{capacity 18,capacity 30}
 \end{axis}\end{tikzpicture}
-\caption{Limited capacity to treat mild cases, for a programme that treats 60\% of them when capacity is unlimited ($\eta_c=0.25$). Capacities are numbers starting treatment per 100\,000 people per day. (a) Endemic equilibria; dashed parts are unstable. (b) Fold curve $\mathcal{R}_c$ (blue), Hopf curve (orange, dashed) and $\Rz=1$ (black). In the narrow strip between the fold and Hopf curves below $\Rz=1$, infection died out in simulations. (c) Two outbreaks in a susceptible population. (d) Sustained cycles and a stable equilibrium.}\label{fig:cap}
+\caption{Limited capacity to treat mild cases, for a programme that treats 60\% of them when capacity is unlimited ($\eta_c=0.25$). Capacities are numbers starting treatment per 100\,000 people per day. (a) Endemic equilibria; dashed parts are unstable. (b) Fold curve $\mathcal{R}_c$ (blue), Hopf curve (orange, dashed) and $\Rz=1$ (black). In the narrow strip between the fold and Hopf curves below $\Rz=1$, infection died out in simulations. (c) Two outbreaks in a susceptible population. (d) Sustained cycles and a stable equilibrium. Prepared with the help of Claude (Anthropic).}\label{fig:cap}
 \end{figure}
 
 \subsection{Sensitivity and uncertainty}The normalised forward sensitivity indices of $\Rz$ at baseline are $-0.46$ for $r$, $+0.43$ for $\eta_c$, $-0.42$ for $\sigma$, $+0.33$ for $\beta_f$, $-0.33$ for $\delta_F$, $+0.23$ for $p_0$, $+0.19$ for $p_1$ and $-0.11$ for $\tau_1$. The indices of $z$, $\tau_2$, $\delta_2$ and $\delta_3$ are below $0.01$ in absolute value, because invasive disease is rare and brief. With $\nu$ at 10\% per year the indices of $\nu$ and $\varepsilon$ are $-0.32$ and $+0.29$: the duration of vaccine protection matters nearly as much as the vaccination rate.
@@ -450,7 +450,7 @@ A + B + C + D & 0.72 & 97 & 98 & 99 & 0.87 & 89 & 94 & 95\\
 \addplot[cb]coordinates{(0,227)(.5,75.3)(1,42.6)(1.5,29.2)(2,22)(3,12.7)(4,6.2)(5,2.4)(6,.7)(7,.2)(8,0)(10,0)};
 \legend{No change,A: vaccination,B: clearance $\times2$,C: mild treatment,A + B}
 \end{axis}\end{tikzpicture}
-\caption{Invasive disease under four of the programmes in Table~\ref{tab:prog}, with $\eta_c=0.25$. Points are joined at half-yearly or yearly intervals.}\label{fig:prog}
+\caption{Invasive disease under four of the programmes in Table~\ref{tab:prog}, with $\eta_c=0.25$. Points are joined at half-yearly or yearly intervals. Prepared with the help of Claude (Anthropic).}\label{fig:prog}
 \end{figure}
 
 \subsection{How certain are the programme results?}
@@ -484,7 +484,7 @@ In Blantyre, Malawi, the risk of iNTS disease rises soon after the rains begin \
 \addplot[cb]coordinates{(0,349)(15,417.1)(30,474.2)(45,506.3)(60,504)(75,467.5)(90,406.5)(120,265.1)(150,158.4)(180,102.1)(210,80.9)(240,80.6)(270,97)(300,135.2)(330,208.4)(360,326.2)};
 \legend{no seasonality,$A=0.25$,$A=0.5$,$A=1$}
 \end{axis}\end{tikzpicture}
-\caption{Invasive disease over one year with seasonal environmental transmission of relative amplitude $A$, after 100 years.}\label{fig:season}
+\caption{Invasive disease over one year with seasonal environmental transmission of relative amplitude $A$, after 100 years. Prepared with the help of Claude (Anthropic).}\label{fig:season}
 \end{figure}
 
 \section{Discussion}
@@ -503,48 +503,48 @@ The results are conditional on assumptions that data cannot yet settle. The valu
 Within these limits, four conclusions hold across our scenarios. Rapid treatment of invasive disease should be a priority for preventing deaths. Vaccination that prioritises high-risk groups and improved environmental sanitation reinforce each other, and should be backed by surveillance able to detect asymptomatic carriage. Expanding antibiotic treatment of mild illness in people at low risk should not be assumed to reduce transmission. Where such treatment is part of control, its capacity should be sized for outbreaks.
 \section{Conclusion}
 We developed and analysed a ten-compartment model of iNTS transmission with vaccination, treatment, asymptomatic carriage and environmental contamination. The reproduction number determines the existence of a unique endemic equilibrium and the uniform persistence of infection, the bifurcation at $\Rz=1$ is forward when treatment capacity is unlimited, and the disease-free equilibrium is globally stable under explicit conditions. The effect of treating mild infection on transmission is decided by a simple comparison between the carriage it creates and the illness it shortens. When capacity is limited, the same comparison decides whether the bifurcation can become backward, with bistability and multi-year cycles as possible consequences. Vaccination combined with sanitation was better than either measure alone, but the size of the benefit is uncertain. Field studies that measure the infectiousness of carriers, the excess carriage after treatment in African children, the environmental share of transmission and the capacity to treat would do most to turn these qualitative results into quantitative guidance. Future work should add age and HIV structure and antimicrobial resistance, and fit the model to regional surveillance data.
-\section*{Author Contributions}
-C.K. wrote part of the introduction and carried out part of the model analysis. T.K. carried out part of the model analysis and part of the simulations, and wrote the conclusions. A.A.-K. wrote part of the introduction and carried out part of the simulations.
+\section*{CRediT Author Contribution Statement}
+\textbf{Clifford Kwofie:} Formal analysis, Writing -- original draft. \textbf{Theophilus Kwofie:} Formal analysis, Investigation, Writing -- original draft. \textbf{Agnes Adom-Konadu:} Investigation, Writing -- original draft.
 \section*{Funding}
-This research received no external funding.
-\section*{Conflicts of Interest}
-The authors declare no conflict of interest.
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 \section*{Data and Code Availability}
 All numerical results come from three scripts, \texttt{ints.py}, \texttt{extensions.py} and \texttt{hopf.py}, which are available in the repository \cite{code}. No new data were collected.
-\section*{Use of AI Tools}
-An AI assistant (Claude, Anthropic) was used in revising the model, deriving and checking the proofs, writing the simulation code, producing the figures and drafting the text. The authors reviewed the content and take full responsibility for it. 
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Manuscript Preparation Process}
+During the preparation of this work the authors used Claude (Anthropic) to revise the model, derive and check the proofs, write the simulation code, produce the figures, and draft and edit the text. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 % AUTHORS: confirm or correct this statement, and make the code repository public, before submission.
 \begin{thebibliography}{99}\small
 \bibitem{alharbi} Alharbi, M.H., Alalhareth, F.K., Ibrahim, M.A. Seasonal mathematical model of salmonellosis transmission and the role of contaminated environments and food products. \emph{Mathematics}, 13 (2025), 322.
 \bibitem{ao} Ao, T.T., Feasey, N.A., Gordon, M.A., Keddy, K.H., Angulo, F.J., Crump, J.A. Global burden of invasive nontyphoidal \emph{Salmonella} disease, 2010. \emph{Emerging Infectious Diseases}, 21 (2015), 941--949.
 \bibitem{aserkoff} Aserkoff, B., Bennett, J.V. Effect of antibiotic therapy in acute salmonellosis on the fecal excretion of salmonellae. \emph{New England Journal of Medicine}, 281 (1969), 636--640.
-\bibitem{bornstein} Bornstein, K., Hungerford, L., Hartley, D., et al. Modeling the potential for vaccination to diminish the burden of invasive non-typhoidal \emph{Salmonella} disease in young children in Mali, West Africa. \emph{PLoS Neglected Tropical Diseases}, 11 (2017), 1--15.
+\bibitem{bornstein} Bornstein, K., Hungerford, L., Hartley, D., Sorkin, J.D., Tapia, M.D., Sow, S.O., Onwuchekwa, U., Simon, R., Tennant, S.M., Levine, M.M. Modeling the potential for vaccination to diminish the burden of invasive non-typhoidal \emph{Salmonella} disease in young children in Mali, West Africa. \emph{PLoS Neglected Tropical Diseases}, 11 (2017), e0005283.
 \bibitem{buchwald} Buchwald, D.S., Blaser, M.J. A review of human salmonellosis: II. Duration of excretion following infection with nontyphi \emph{Salmonella}. \emph{Reviews of Infectious Diseases}, 6 (1984), 345--356.
 \bibitem{cassese} Cassese, D., Dimitri, N., Breghi, G., Spadafina, T. Effectiveness of iNTS vaccination in sub-Saharan Africa. \emph{Scientific Reports}, 15 (2025), 1--7.
 \bibitem{ccsong} Castillo-Chavez, C., Song, B. Dynamical models of tuberculosis and their applications. \emph{Mathematical Biosciences and Engineering}, 1 (2004), 361--404.
-\bibitem{cidrap} Center for Infectious Disease Research and Policy (CIDRAP). Quick takes: \emph{Salmonella}--typhoid vaccine, long-acting malaria drug, rapid viral vs bacterial test. University of Minnesota. \url{https://www.cidrap.umn.edu/salmonella/quick-takes-salmonella-typhoid-vaccine-long-acting-malaria-drug-rapid-viral-vs-bacterial}.
+\bibitem{cidrap} Center for Infectious Disease Research and Policy (CIDRAP). Quick takes: \emph{Salmonella}--typhoid vaccine, long-acting malaria drug, rapid viral vs bacterial test. University of Minnesota. \url{https://www.cidrap.umn.edu/salmonella/quick-takes-salmonella-typhoid-vaccine-long-acting-malaria-drug-rapid-viral-vs-bacterial} (accessed December 2026).
 \bibitem{cui} Cui, J., Mu, X., Wan, H. Saturation recovery leads to multiple endemic equilibria and backward bifurcation. \emph{Journal of Theoretical Biology}, 254 (2008), 275--283.
 \bibitem{diekmann} Diekmann, O., Heesterbeek, J.A.P., Metz, J.A.J. On the definition and the computation of the basic reproduction ratio $R_0$ in models for infectious diseases in heterogeneous populations. \emph{Journal of Mathematical Biology}, 28 (1990), 365--382.
 \bibitem{feasey} Feasey, N.A., Dougan, G., Kingsley, R.A., Heyderman, R.S., Gordon, M.A. Invasive non-typhoidal \emph{Salmonella} disease: an emerging and neglected tropical disease in Africa. \emph{The Lancet}, 379 (2012), 2489--2499.
-\bibitem{fred} Federal Reserve Bank of St.\ Louis (World Bank data). Life expectancy at birth, total for Kenya, 2024. \url{https://fred.stlouisfed.org/series/SPDYNLE00INKEN}.
+\bibitem{fred} Federal Reserve Bank of St.\ Louis (World Bank data). Life expectancy at birth, total for Kenya, 2024. \url{https://fred.stlouisfed.org/series/SPDYNLE00INKEN} (accessed December 2026).
 \bibitem{galmor} Gal-Mor, O. Persistent infection and long-term carriage of typhoidal and nontyphoidal salmonellae. \emph{Clinical Microbiology Reviews}, 32 (2019), e00088-18.
-\bibitem{gion} Gion, H., Saito, Y. Backward bifurcation of a disease-severity-structured epidemic model with treatment. arXiv:2110.01505 (2021).
-\bibitem{kariuki} Kariuki, S., Mbae, C., Van Puyvelde, S., et al. High relatedness of invasive multi-drug resistant non-typhoidal \emph{Salmonella} genotypes among patients and asymptomatic carriers in endemic informal settlements in Kenya. \emph{PLoS Neglected Tropical Diseases}, 14 (2020), e0008440.
-\bibitem{kering} Kering, K., et al. Shedding of nontyphoidal \emph{Salmonella} by asymptomatic convalescing children under 5 years as a risk factor for invasive disease in Mukuru informal settlement in Nairobi, Kenya. \emph{Journal of Clinical Microbiology} (2024). \url{https://doi.org/10.1128/jcm.00750-24}.
+\bibitem{gion} Gion, H., Saito, Y. Backward bifurcation of a disease-severity-structured epidemic model with treatment. arXiv preprint (2021). \url{https://doi.org/10.48550/arXiv.2110.01505}.
+\bibitem{kariuki} Kariuki, S., Mbae, C., Van Puyvelde, S., Onsare, R., Kavai, S., Wairimu, C., Ngetich, R., Clemens, J., Dougan, G. High relatedness of invasive multi-drug resistant non-typhoidal \emph{Salmonella} genotypes among patients and asymptomatic carriers in endemic informal settlements in Kenya. \emph{PLoS Neglected Tropical Diseases}, 14 (2020), e0008440.
+\bibitem{kering} Kering, K., Njaanake, K., Wairimu, C., Mureithi, M., Kebenei, C., Odityo, G., Mugo, M., Kavai, S.M., Mbae, C., Weber, K., Pietsch, M., Pilz, T., Drechsel, O., Th\"urmer, A., Semmler, T., Fuchs, S., Simon, S., Flieger, A., Wieler, L.H., Kariuki, S. Shedding of nontyphoidal \emph{Salmonella} by asymptomatic convalescing children under 5 years as a risk factor for invasive disease in Mukuru informal settlement in Nairobi, Kenya. \emph{Journal of Clinical Microbiology}, 62 (2024), e00750-24. \url{https://doi.org/10.1128/jcm.00750-24}.
 \bibitem{code} Kwofie, C., Kwofie, T., Adom-Konadu, A. Code and results for the iNTS disease model, 2026. \url{https://github.com/tkwofie67/ints-salmonella-model}.
 \bibitem{li} Li, J., Ding, M., Han, Z., Ma, J. Persistence of \emph{Salmonella} Typhimurium in well waters from a rural area of Changchun City, China. \emph{International Journal of Environmental Research and Public Health}, 15 (2018), 1090.
-\bibitem{majowicz} Majowicz, S.E., et al. The global burden of nontyphoidal \emph{Salmonella} gastroenteritis. \emph{Clinical Infectious Diseases}, 50 (2010), 882--889.
+\bibitem{majowicz} Majowicz, S.E., Musto, J., Scallan, E., Angulo, F.J., Kirk, M., O'Brien, S.J., Jones, T.F., Fazil, A., Hoekstra, R.M. The global burden of nontyphoidal \emph{Salmonella} gastroenteritis. \emph{Clinical Infectious Diseases}, 50 (2010), 882--889.
 \bibitem{onwuezobe} Onwuezobe, I.A., Oshun, P.O., Odigwe, C.C. Antimicrobials for treating symptomatic non-typhoidal \emph{Salmonella} infection. \emph{Cochrane Database of Systematic Reviews}, 2012, Issue 11, CD001167.
-\bibitem{patel} Patel, P.D., Liang, Y., Meiring, J.E., et al. Efficacy of typhoid conjugate vaccine: final analysis of a 4-year, phase 3, randomised controlled trial in Malawian children. \emph{The Lancet}, 403 (2024), 459--468.
+\bibitem{patel} Patel, P.D., Liang, Y., Meiring, J.E., Chasweka, N., Patel, P., Misiri, T., Mwakiseghile, F., Wachepa, R., Banda, H.C., Shumba, F., Kawalazira, G., Dube, Q., Nampota-Nkomba, N., Nyirenda, O.M., Girmay, T., Datta, S., Jamka, L.P., Tracy, J.K., Laurens, M.B., Heyderman, R.S., Neuzil, K.M., Gordon, M.A., TyVAC team. Efficacy of typhoid conjugate vaccine: final analysis of a 4-year, phase 3, randomised controlled trial in Malawian children. \emph{The Lancet}, 403 (2024), 459--468.
 \bibitem{qu} Qu, Z., McMahon, B.H., Perkins, D.J., Hyman, J.M. Staged progression epidemic models for the transmission of invasive nontyphoidal \emph{Salmonella} (iNTS) with treatment. \emph{Mathematical Biosciences and Engineering}, 18 (2021), 1529--1549.
-\bibitem{satsir} Rivero-Esquivel, E., \'Avila-Vales, E., Garc\'ia-Almeida, G.E. Stability and bifurcation analysis of a SIR model with saturated incidence rate and saturated treatment. arXiv:1501.06179 (2015).
+\bibitem{satsir} Rivero-Esquivel, E., \'Avila-Vales, E., Garc\'ia-Almeida, G.E. Stability and bifurcation analysis of a SIR model with saturated incidence rate and saturated treatment. arXiv preprint (2015). \url{https://doi.org/10.48550/arXiv.1501.06179}.
 \bibitem{siettos} Siettos, C.I., Russo, L. Mathematical modeling of infectious disease dynamics. \emph{Virulence}, 4 (2013), 295--306.
 \bibitem{thieme} Thieme, H.R. Persistence under relaxed point-dissipativity (with application to an endemic model). \emph{SIAM Journal on Mathematical Analysis}, 24 (1993), 407--435.
 \bibitem{thindwa} Thindwa, D., Chipeta, M.G., Henrion, M.Y.R., Gordon, M.A. Distinct climate influences on the risk of typhoid compared to invasive non-typhoid \emph{Salmonella} disease in Blantyre, Malawi. \emph{Scientific Reports}, 9 (2019), 20310.
 \bibitem{uche} Uche, I.V., MacLennan, C.A., Saul, A. A systematic review of the incidence, risk factors and case fatality rates of invasive nontyphoidal \emph{Salmonella} (iNTS) disease in Africa (1966 to 2014). \emph{PLoS Neglected Tropical Diseases}, 11 (2017), e0005118.
 \bibitem{vdd} van den Driessche, P., Watmough, J. Reproduction numbers and sub-threshold endemic equilibria for compartmental models of disease transmission. \emph{Mathematical Biosciences}, 180 (2002), 29--48.
-\bibitem{voottipruex} Voottipruex, P., Patanarapeelert, N., Patanarapeelert, K. Treatment failure and the threshold of disease extinction. \emph{Infectious Disease Modelling} (2024). \url{https://doi.org/10.1016/j.idm.2024.12.007}.
-\bibitem{whofood} World Health Organization. WHO estimates of the global burden of foodborne diseases: Foodborne Disease Burden Epidemiology Reference Group 2007--2015, 2015. \url{https://www.who.int/publications/i/item/9789241565165}.
-\bibitem{whofact} World Health Organization. \emph{Salmonella} (non-typhoidal): fact sheet. \url{https://www.who.int/news-room/fact-sheets/detail/salmonella-(non-typhoidal)}.
+\bibitem{voottipruex} Voottipruex, P., Patanarapeelert, N., Patanarapeelert, K. Treatment failure and the threshold of disease extinction. \emph{Infectious Disease Modelling}, 10 (2025), 453--465. \url{https://doi.org/10.1016/j.idm.2024.12.007}.
+\bibitem{whofood} World Health Organization. WHO estimates of the global burden of foodborne diseases: Foodborne Disease Burden Epidemiology Reference Group 2007--2015, 2015. \url{https://www.who.int/publications/i/item/9789241565165} (accessed December 2026).
+\bibitem{whofact} World Health Organization. \emph{Salmonella} (non-typhoidal): fact sheet. \url{https://www.who.int/news-room/fact-sheets/detail/salmonella-(non-typhoidal)} (accessed December 2026).
 \bibitem{zhang} Zhang, X., Liu, X. Backward bifurcation of an epidemic model with saturated treatment function. \emph{Journal of Mathematical Analysis and Applications}, 348 (2008), 433--443.
 \end{thebibliography}\end{document}
